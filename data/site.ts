@@ -7,7 +7,7 @@ export const site = {
   description:
     "Personal website of Mingjie Quinn Bao, a computer science undergraduate at Wuhan University working across trustworthy AI, security, systems, data, language, and machine perception.",
   links: {
-    GitHub: "https://github.com/mingjiebao29",
+    GitHub: "https://github.com/mingjiebao",
     Email: "",
     CV: "",
     "Google Scholar": "",

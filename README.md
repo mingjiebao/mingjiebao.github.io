@@ -16,11 +16,11 @@ npm run build
 
 The production build generates `out/`. Serve that directory at the `basePath` defined in `data/deployment.json`. All routes use directory indexes and trailing slashes. Do not use `next start` for this static export.
 
-Run `npm run preview` and open `http://127.0.0.1:4173`. The preview redirects to `/MingjieQuinnBao.github.io/`, which is also the path used by `npm run dev` on port 3000. For browser checks, run `npx playwright install chromium` once, then `npm test`. Tests cover all nine routes at three screen widths, navigation, filtering, pause, and reduced motion. Screenshots are saved in the ignored `test-results/` directory. Use `npm run og` to regenerate the sharing image after changing its source in `scripts/make-og.mjs`.
+Run `npm run preview` and open `http://127.0.0.1:4173`. The development server uses the same root path on port 3000. For browser checks, run `npx playwright install chromium` once, then `npm test`. Tests cover all nine routes at three screen widths, navigation, filtering, pause, and reduced motion. Screenshots are saved in the ignored `test-results/` directory. Use `npm run og` to regenerate the sharing image after changing its source in `scripts/make-og.mjs`.
 
 ## GitHub Pages
 
-Select **GitHub Actions** in **Settings → Pages → Build and deployment**. `.github/workflows/deploy.yml` checks, builds, and deploys pushes to `main`. The site is published at [mingjiebao29.github.io/MingjieQuinnBao.github.io/](https://mingjiebao29.github.io/MingjieQuinnBao.github.io/). `data/deployment.json` defines the origin and project path used by the Next.js build, local preview, and sharing metadata.
+Select **GitHub Actions** in **Settings → Pages → Build and deployment**. `.github/workflows/deploy.yml` checks, builds, and deploys pushes to `main`. The site is published at [mingjiebao.github.io/](https://mingjiebao.github.io/). `data/deployment.json` defines the origin and project path used by the Next.js build, local preview, and sharing metadata.
 
 `audio` preserves the original audio studies. A branch does not create a second Pages site; public audio experiments require a separate deployment.
 
