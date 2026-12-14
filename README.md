@@ -43,3 +43,9 @@ Add research records to `projects` to generate detail routes automatically. Empt
 Navigation hover and keyboard focus change the signal mode. Pointer position changes amplitude. The canvas draws at most 25 frames per second with capped pixel density, skips drawing off screen and in hidden tabs, and honors reduced-motion preferences. A pause control stops motion manually. Content remains available without animation or JavaScript. System font stacks avoid external font requests.
 
 Before publishing, check desktop and mobile layouts, keyboard focus, research filters, direct detail-route loads, and reduced motion.
+
+The public release uses the Phase III studio in studio-site/. The deployment
+workflow first builds and verifies the Next.js baseline, then runs
+node scripts/publish-studio.mjs and node scripts/check-studio.mjs against the
+final out/ directory. The overlay preserves public audio assets and routes old
+page URLs to their closest destinations in the studio.

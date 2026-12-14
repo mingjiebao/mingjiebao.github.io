@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Mingjie Bao</title><link rel="icon" href="assets/monogram.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script src="studio.js" defer></script></head>
+<body class="landing" id="top">
+
+<header><a class="site-name" href="#home"><img class="site-symbol" src="assets/monogram.svg" width="36" height="36" alt=""><span>Mingjie Bao</span></a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#works">Works</a><a href="#thoughts">Thoughts</a><a href="#about">About</a></nav></header>
+<main>
+<section id="view-home" data-route="home" class="field-home">
+  <div class="field-toolbar">
+    <h1>Index</h1>
+    <button class="field-toggle" type="button" aria-pressed="false">Pause motion</button>
+  </div>
+  <div class="content-field" aria-label="Research, writing, music, and engineering"></div>
+</section>
+<section id="view-works" data-route="works" class="interior works" hidden>
+  <div class="works-index">
+    <h1>Works</h1>
+    <nav aria-labelledby="catalog-heading"><h2 id="catalog-heading">Catalog</h2><ul id="catalog-links"></ul></nav>
+  </div>
+  <p class="works-preview-note">Prototype entries</p><div id="work-sections"></div>
+</section>
+<section id="view-thoughts" data-route="thoughts" class="thoughts-page" aria-label="Thoughts" hidden>
+  <section class="thoughts-vision" aria-labelledby="vision-heading">
+    <div id="vision-media"></div>
+    <div class="vision-essay"><h1 id="vision-heading">My Vision</h1><div id="vision-body"></div></div>
+  </section>
+  <section id="writings" class="thoughts-section" tabindex="-1" aria-labelledby="writings-heading">
+    <div class="thoughts-section-head"><h2 id="writings-heading">Writings</h2><details class="writing-controls"><summary>Filter &amp; sort</summary><div class="writing-filters"></div></details></div>
+    <div class="writing-list" aria-live="polite"></div>
+  </section>
+  <section class="thoughts-section" aria-labelledby="further-heading"><h2 id="further-heading">Further Reading</h2><div id="further-reading"></div></section>
+</section>
+<section id="article-detail" class="article-page" hidden></section>
+<section id="view-about" data-route="about" class="about-page" hidden></section>
+<section id="project" class="project-layout" hidden></section></main>
+<footer><span>Mingjie Bao</span><div class="footer-links"><a href="#thoughts/writings">Thoughts</a><a href="#publications">Publications</a><a href="#cv">CV</a><a href="#contact">Contact</a></div></footer>
+</body></html>
