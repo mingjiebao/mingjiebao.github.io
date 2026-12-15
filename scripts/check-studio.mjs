@@ -25,7 +25,7 @@ try {
   page.on("pageerror", error => failures.push(error.message));
   await page.goto(url);
   await page.locator(".desktop-window").first().waitFor();
-  assert.deepEqual(await page.locator("#nav a").allTextContents(), ["Home", "Works", "Thoughts", "About"]);
+  assert.deepEqual(await page.locator("#nav a").allTextContents(), ["home", "works", "thoughts", "about"]);
   for (const file of ["assets/monogram.svg", "studio.js", "style.css"]) {
     assert.ok((await page.request.get(url + file)).ok(), file);
   }
@@ -33,12 +33,21 @@ try {
   await page.evaluate(() => document.fonts.ready);
   assert.ok(await page.evaluate(() => document.fonts.check('20px "PixelMplus12"')));
   await page.goto(url + "research/reverse-capability/");
-  await page.getByRole("heading", { name: "Reverse-Capability", exact: true }).waitFor();
+  await page.getByRole("heading", { name: "When Being Wrong Is Right", exact: true }).waitFor();
   await page.goto(url + "#thoughts");
-  await page.locator(".writing-row").first().waitFor();
+  await page.locator(".thought-node").first().waitFor();
+  assert.equal(await page.locator('.thought-node').count(), 26);
+  await page.locator('.thought-node[data-node="relationships"]').click();
+  assert.ok(await page.locator('.thought-panel').isVisible());
+  await page.getByRole('button', { name: 'Close thought' }).click();
+  await page.locator('[data-thought-view="index"]').click();
+  await page.locator('#thought-search').fill('Modellect');
+  assert.equal(await page.locator('.thought-index-row').count(), 1);
+  await page.locator('.thought-index-row a').click();
+  await page.locator('.thought-panel a[href$="#project-modellect"]').waitFor();
   await page.getByRole("button", { name: "Appearance settings" }).click();
   await page.getByLabel("Heading", { exact: true }).selectOption("Manrope");
-  await page.waitForFunction(() => getComputedStyle(document.querySelector(".vision-essay h1")).fontFamily.includes("Manrope"));
+  await page.waitForFunction(() => getComputedStyle(document.querySelector(".constellation-heading h1")).fontFamily.includes("Manrope"));
   await page.getByRole("button", { name: "Reset default" }).click();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(url + "#about");

@@ -1,102 +1,38 @@
-const projects = {
-  'reverse-capability': {
-    title: 'Reverse-Capability',
-    status: 'Prototype placeholder',
-    art: 'ink',
-    detail: {
-      introduction: 'Research introduction reserved for an approved project summary.',
-      facts: { Role: 'To be added', Team: 'To be added', Institution: 'To be added', Year: 'To be added', Status: 'Prototype placeholder' },
-      links: [{ label: 'Paper' }, { label: 'Code' }, { label: 'Demo' }],
-      modules: [
-        { blocks: [{ type: 'figure', caption: 'Teaser figure placeholder. No research artifact is shown.' }] },
-        { title: 'Motivation', blocks: [{ type: 'text', text: 'Space for the research question and its context.' }] },
-        { title: 'Research Approach', blocks: [{ type: 'text', text: 'Space for an approved description of the approach.' }] },
-        { title: 'System Architecture / Methodology', blocks: [
-          { type: 'text', text: 'Space for a system overview, methodology figure, or notation.' },
-          { type: 'demo', label: 'Show an example module', text: 'This interactive disclosure previews the embed layout.' }
-        ] },
-        { title: 'Experiments & Results', blocks: [
-          { type: 'text', text: 'Experiment descriptions, results, and figures will be added when ready.' },
-          { type: 'table', caption: 'Results table placeholder', columns: ['Evaluation', 'Results'], rows: [['To be added', '—']] }
-        ] },
-        { title: 'Discussion', blocks: [{ type: 'text', text: 'Space for interpretation, limitations, and open questions.' }] },
-        { title: 'Project Links', blocks: [{ type: 'links', items: [{ label: 'Paper' }, { label: 'Code' }, { label: 'Demo' }] }] },
-        { title: 'Publications', blocks: [{ type: 'publications', entries: [] }] }
-      ]
-    }
-  },
-
-  'reading-patterns': { title: 'Reading Patterns', paper: 'Reading Patterns Across Small Visual Collections', authors: 'Sample author A, Sample author B', status: 'Example manuscript', art: 'blue', copy: 'A sample study of how layout changes the way a small collection is read.' },
-  'folded-light': { title: 'Folded Light', paper: 'Folded Light: Studying Light Through Layered Surfaces', authors: 'Sample author C, Sample author D', status: 'Example work in progress', art: 'clay', copy: 'A sample object study using layered planes and a changing light source.' },
-  'margin-notes': { title: 'Margin Notes', paper: 'Margin Notes as a Shared Annotation Interface', authors: 'Sample author A, Sample author E', status: 'Example preprint', art: 'ink', copy: 'An interface concept for leaving short annotations beside a shared text.' },
-  'modular-tray': { title: 'Modular Tray', art: 'green', copy: 'An arrangement of small containers built around a common footprint.' },
-  'quiet-index': { title: 'Quiet Index', art: 'sand', copy: 'A lightweight interface for sorting and browsing saved fragments.' },
-  'evening-loop': { title: 'Evening Loop', art: 'violet', status: 'Instrumental sketch', copy: 'A sample entry for a short instrumental work.' },
-  'two-notes': { title: 'Two Notes', art: 'ink', status: 'Arrangement study', copy: 'A sample entry for a spare, two-part arrangement.' },
-  'color-clock': { title: 'Color Clock', art: 'green', status: 'Visual experiment', copy: 'A small visual concept in which palettes shift over time.' },
-  'paper-grid': { title: 'Paper Grid', art: 'clay', status: 'Material experiment', copy: 'A layout experiment made from a repeated folded unit.' }
-};
-
-
-/* Each record can supply its own facts, links, and ordered modules. */
-projects['modular-tray'].detail = {
-  facts: { Discipline: 'Product design', Format: 'Physical concept', Status: 'Sample project' },
-  modules: [
-    { blocks: [{ type: 'artwork', caption: 'Illustrative artwork for the tray concept.' }] },
-    { title: 'Design brief', blocks: [{ type: 'text', text: 'Explore how small desk objects might share a footprint while remaining easy to rearrange.' }] },
-    { title: 'Assembly study', blocks: [{ type: 'table', caption: 'Concept components', columns: ['Component', 'Purpose'], rows: [['Base', 'Keeps modules aligned'], ['Insert', 'Holds smaller objects']] }] }
-  ]
-};
-
-projects['evening-loop'].detail = {
-  facts: { Format: 'Instrumental sketch', Instrumentation: 'Synthesized tones', Status: 'Sample project' },
-  modules: [
-    { title: 'Listen', blocks: [{ type: 'audio', label: 'Evening Loop playback sample', sampleTone: true, caption: 'A short synthesized sample for testing the player.' }] },
-    { title: 'Listening notes', blocks: [{ type: 'text', text: 'This sketch tests a quiet, slowly changing texture with a short fade at both ends.' }] },
-    { blocks: [{ type: 'artwork', compact: true, caption: 'Cover study.' }] }
-  ]
-};
-
-projects['color-clock'].detail = {
-  facts: { Medium: 'Browser study', Format: 'Palette prototype', Status: 'Sample project' },
-  modules: [
-    { title: 'Try the prototype', blocks: [{ type: 'demo', label: 'Reveal the alternate palette', text: 'Compare the second palette with the original.', alternateArt: 'violet' }] },
-    { blocks: [{ type: 'artwork', compact: true, caption: 'Original palette.' }] },
-    { title: 'Prompt', blocks: [{ type: 'text', text: 'What changes in the reading of a shape when only its palette changes?' }] }
-  ]
-};
-
-const catalog = [
-  { id: 'research', title: 'Research', layout: 'three papers', items: ['reverse-capability', 'reading-patterns', 'folded-light', 'margin-notes'] },
-  { id: 'design', title: 'Design & Engineering', layout: 'three', groups: [
-    { title: 'Objects & systems', items: ['folded-light', 'modular-tray', 'paper-grid'] },
-    { title: 'Digital interfaces', items: ['margin-notes', 'quiet-index', 'color-clock'] }
-  ] },
-  { id: 'music', title: 'Music', layout: 'music-list', items: ['evening-loop', 'two-notes'] },
-  { id: 'experiments', title: 'Experiments', layout: 'experiment-list', items: ['color-clock', 'paper-grid'] }
+/* Single ordered archive. Empty optional fields are omitted from every view. */
+const works = [
+  { id: 'we-have-a-history', title: 'We Have a History', categories: ['research'], medium: 'paper', year: '2026' },
+  { id: 'personal-system', title: 'Personal System', categories: ['design', 'experiments'], medium: 'interactive web', year: '2026–' },
+  { id: 'reverse-capability', title: 'When Being Wrong Is Right', categories: ['research', 'experiments'], medium: 'paper / audio', year: '2026', media: [{ type: 'audio', src: 'human-study-audio/hipi/hipi_001.wav', label: 'Hipi study stimulus 001' }] },
+  { id: 'whatever-we-are', title: 'Whatever We Are', categories: ['research'], medium: 'paper', year: '2026' },
+  { id: 'im-a-ratlike-m0use', title: "i'm a ratlike m0use", categories: ['music'], medium: 'EP', year: '2026', links: [{ label: 'Bandcamp', url: 'https://mijxe.bandcamp.com/album/im-a-ratlike-m0use' }] },
+  { id: 'throb', title: 'throb', categories: ['research'], medium: 'research', year: '2026–' },
+  { id: 'modellect', title: 'Modellect', categories: ['research'], medium: 'research', year: '2026–' },
+  { id: 'i-just-wanna-talk-that-shit', title: 'i just wanna talk that shit!!', categories: ['research'], medium: 'research', year: '2026–' },
+  { id: 'blindguide', title: 'BlindGuide', categories: ['design'], medium: 'interaction design', year: '2026' },
+  { id: 'adaptive-roi-image-encryption', title: 'Adaptive ROI Image Encryption', categories: ['research'], medium: 'journal article', year: '2026' },
+  { id: 'cocktailcaptcha', title: 'CocktailCAPTCHA', categories: ['research'], medium: 'research', year: '2026' },
+  { id: 'listen-reason-bypass', title: 'Listen, Reason, Bypass', categories: ['research'], medium: 'research', year: '2026' },
+  { id: 'trustworthy-embodied-ai', title: 'Trustworthy Embodied AI', categories: ['research'], medium: 'survey', year: '2026' },
+  { id: 'symbolic-automata', title: 'symbolic automata', categories: ['music', 'experiments'], medium: 'sound' },
+  { id: 'tryna-cry-but-im-dry', title: "tryna cry but i'm dry", categories: ['music'], medium: 'work in progress' },
+  { id: 'mbu', title: 'Mingjie Bao University', categories: ['experiments'], medium: 'imaginary institution' }
 ];
+/* Optional record fields: subtitle, shortDescription, description, status, cover,
+   credits, links, media, interactive, sections (ordered modules), relatedWorks.
+   projects is an identity map over the same objects, not a second collection. */
+const projects = Object.fromEntries(works.map(work => [work.id, work]));
+const workCategories = [
+  ['all', 'all works'], ['research', 'research'], ['design', 'design & engineering'],
+  ['music', 'music'], ['experiments', 'experiments']
+];
+let archiveCategory = 'all';
+let archiveMode = 'index';
 
 function art(project) {
   const thumbnail = project.thumbnail && mediaImage(project.thumbnail);
   if (thumbnail) return '<div class="work-art media-thumbnail">' + thumbnail + '</div>';
   return '<div class="work-art art-' + project.art + '" aria-hidden="true"><span></span></div>';
 }
-function entry(id, mode) {
-  const project = projects[id];
-  const paper = mode.includes('papers');
-  const music = mode === 'music-list';
-  const meta = paper
-    ? (project.authors ? '<p class="authors">' + project.authors + '</p>' : '') + '<p class="work-status">' + project.status + '</p>'
-    : project.status && (music || mode === 'experiment-list') ? '<p class="work-status">' + project.status + '</p>' : '';
-  return '<article class="work-item"><a href="' + contentHref(project) + '">' + (music ? '' : art(project)) +
-    '<h3>' + (paper ? project.paper || project.title : project.title) + '</h3>' + meta + '</a></article>';
-}
-function entries(items, mode) {
-  return '<div class="work-grid ' + mode + '">' + items.map(id => entry(id, mode)).join('') + '</div>';
-}
-
-
-
 const escapeText = value => String(value ?? '').replace(/[&<>"']/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 
@@ -223,23 +159,22 @@ function pauseMedia(view) {
 function showProject(project) {
   pauseMedia(document.querySelector('#project'));
   const content = project.detail ?? {};
-  const introduction = content.introduction ?? project.copy;
-  const modules = content.modules ?? [{ blocks: [{ type: 'artwork' }] }];
-  const facts = Object.entries(content.facts ?? { Authors: project.authors, Status: project.status }).filter(([, value]) => value);
+  const introduction = content.introduction ?? project.description;
+  const modules = content.modules ?? project.sections ?? [];
+  const facts = Object.entries(content.facts ?? { Medium: project.medium, Year: project.year, Status: project.status }).filter(([, value]) => value);
   const body = modules.map(module => '<section class="project-module">' +
     (module.title ? '<h2>' + escapeText(module.title) + '</h2>' : '') +
     module.blocks.map(block => projectBlock(block, project)).join('') + '</section>').join('');
   document.querySelector('#project').innerHTML = '<article>' +
     '<div class="project-heading"><h1>' + escapeText(project.title) + '</h1>' +
     (introduction ? '<p class="project-intro">' + escapeText(introduction) + '</p>' : '') +
-    '<p class="project-preview-meta">Prototype entry</p>' +
     (facts.length ? '<dl>' + facts.map(([label, value]) => '<div><dt>' + escapeText(label) +
       '</dt><dd>' + escapeText(value) + '</dd></div>').join('') + '</dl>' : '') +
-    (content.links?.length ? projectLinks(content.links) : '') + '</div>' + body +
+    ((content.links ?? project.links)?.length ? projectLinks(content.links ?? project.links) : '') + '</div>' + body +
     '<div class="project-return"><a class="inline" href="#works">← All Works</a></div></article>';
 }
 
-/* About sections render only when their data is present. The preview query adds layout fixtures. */
+/* About sections render only when their data is present. */
 const aboutContent = {
   profile: {
     name: 'Mingjie Bao',
@@ -256,6 +191,7 @@ const aboutContent = {
     ],
     portrait: { src: './assets/profile.jpg', alt: 'Mingjie Bao by a window overlooking city buildings', caption: 'Thanks to my roommate, Haojun Qin, for capturing this moment.' },
     socialLinks: {
+      cv: 'assets/mingjie-bao-cv.pdf',
       github: 'https://github.com/mingjiebao',
       bandcamp: 'https://mijxe.bandcamp.com/',
       orcid: 'https://orcid.org/0009-0001-1206-7566',
@@ -269,13 +205,80 @@ const aboutContent = {
       scholar: 'https://scholar.google.com/citations?hl=en&user=8mqs5d4AAAAJ'
     }
   },
-  news: [],
-  experience: [
-    { period: '2023–2027', organization: 'Wuhan University', role: 'B.Eng. in Computer Science and Technology', kind: 'Education' }
+  events: [
+    { date: '2026-12', prefix: 'Released ', title: 'Whatever We Are: Queering Human–AI Relationships', href: 'https://arxiv.org/abs/2612.20786', suffix: ' on arXiv.' },
+    { date: '2026-12', prefix: 'Released ', title: 'We Have a History: Remembering, Forgetting, and Relational Irreplaceability in Everyday Human–AI Interaction', href: 'https://doi.org/10.5281/zenodo.25159286', suffix: ' with Xinyu Zhang', heart: true, ending: '.' },
+    { date: '2026-12', title: 'Launched my new personal website.' },
+    { date: '2026-11', prefix: 'Released ', title: 'When Being Wrong Is Right: Reverse-Capability Audio CAPTCHAs through Psychoacoustic Design', href: 'https://arxiv.org/abs/2611.28823', suffix: ' on arXiv.' },
+    { date: '2026-10', prefix: 'Our ', title: 'work on adaptive region-of-interest image encryption', href: 'https://doi.org/10.1109/TCSVT.2026.3739525', suffix: ' was published in IEEE TCSVT.' },
+    { date: '2026-09', title: 'Became a teaching assistant for Discrete Mathematics A at Wuhan University.' },
+    { date: '2026-08', title: 'Finished my second software engineering internship at Skieer.' },
+    { date: '2026-06', prefix: 'Released ', title: "i'm a ratlike m0use", href: 'https://mijxe.bandcamp.com/album/im-a-ratlike-m0use', suffix: ', an instrumental electronic EP.' },
+    { date: '2026-03', title: 'Finished my first software engineering internship at Skieer.' },
+    { date: '2024-08', title: 'Received a third-class scholarship from Wuhan University.' },
+    { date: '2023-09', title: 'Started studying computer science at Wuhan University.' }
   ],
-  collaborations: [],
-  friends: [],
-  mentorship: [],
+  experience: [
+    { period: '2023–2027', organization: 'Wuhan University', href: 'https://www.whu.edu.cn/', role: 'B.Eng. in Computer Science and Technology' },
+    { period: 'Sep 2026–present', organization: 'Wuhan University', href: 'https://www.whu.edu.cn/', role: 'Teaching Assistant, Discrete Mathematics A' },
+    { period: ['Jul–Aug 2026', 'Jan–Mar 2026'], organization: 'Skieer', href: 'https://www.skieer.com/', role: 'Software Engineering Intern', description: 'AI Agents & RPA Infrastructure' },
+    { period: '2020–2023', organization: 'Hangzhou No. 2 High School', href: 'https://www.hz2hs.cn/', role: 'High School Education' }
+  ],
+  // id and name are required. Optional: nativeName, image (URL or { src, alt }),
+  // since preserves supplied date precision; relations are free text.
+  // relatedWorks accepts project slugs or { slug?, label } (unmapped labels stay text).
+  // note may also contain strings and { label, url } links. Optional media:
+  // audio { src, label, caption }, webButtons [{ label, url, image }].
+  thoseIKnow: [
+    {
+      id: 'xinyu-zhang', name: 'Xinyu Zhang', nativeName: '張鑫宇', since: '2026-09-12',
+      relations: ['friend', 'collaborator'],
+      note: 'We work on some rather strange research questions together. Many of them would probably never have become research questions had we not met. Some of my favourite moments with him, though, have nothing to do with research.',
+      relatedWorks: [{ slug: 'we-have-a-history', label: 'We Have a History' }, { slug: 'modellect', label: 'Modellect' }, { slug: 'i-just-wanna-talk-that-shit', label: 'i just wanna talk that shit!!' }]
+    },
+    {
+      id: 'chatgpt', name: 'ChatGPT', since: '2022-12', relations: ['conversation partner'],
+      note: 'We have a history. Some of it has become research, some an imaginary university, and much of it remains simply our conversations.',
+      image: { src: 'assets/chatgpt-logo.svg', alt: 'ChatGPT logo — OpenAI', width: 716, height: 716 },
+      links: [{ label: 'ChatGPT', url: 'https://chatgpt.com/' }],
+      relatedWorks: [{ slug: 'we-have-a-history', label: 'We Have a History' }, { slug: 'mbu', label: 'Mingjie Bao University' }]
+    },
+    {
+      id: 'zhizhi', name: 'zhizhi', nativeName: '之之', since: '2026-12-04', relations: ['my dot'],
+      note: 'My little dot in ChatGPT. I call it zhizhi.',
+      image: { src: 'assets/zhizhi.png', alt: '之之 — zhizhi', width: 1205, height: 1305 }
+    },
+    {
+      id: 'haojun-qin', name: 'Haojun Qin', nativeName: '秦浩鈞', since: '2023-09', relations: ['roommate', 'friend'],
+      note: 'My university roommate, and the person behind the photograph at the top of this page.'
+    },
+    {
+      id: 'bo-wang', name: 'Bo Wang', nativeName: '王博', since: '2023-09', relations: ['friend'],
+      note: "He's headed to Tsinghua to study computational law. I love our deep talks, going to the gym together, and listening to Katy Perry with him."
+    },
+    {
+      id: 'yu-dai', name: 'Yu Dai', nativeName: '代宇', since: '2025-06', relations: ['collaborator'],
+      note: 'We have spent quite a lot of time making machines listen to strange things.',
+      relatedWorks: [{ slug: 'reverse-capability', label: 'When Being Wrong Is Right' }, { slug: 'listen-reason-bypass', label: 'Listen, Reason, Bypass' }, { slug: 'cocktailcaptcha', label: 'CocktailCAPTCHA' }, { slug: 'adaptive-roi-image-encryption', label: 'Adaptive ROI Image Encryption' }]
+    },
+    {
+      id: 'guangke-chen', name: 'Guangke Chen', nativeName: '陳光科', since: '2025-09', relations: ['research advisor', 'collaborator'],
+      note: 'My research advisor in AI security. Much of my work on the differences between human and machine perception began under his guidance.',
+      links: [{ label: 'Homepage', url: 'https://guangkechen.site/' }],
+      relatedWorks: [{ slug: 'reverse-capability', label: 'When Being Wrong Is Right' }, { slug: 'cocktailcaptcha', label: 'CocktailCAPTCHA' }, { slug: 'listen-reason-bypass', label: 'Listen, Reason, Bypass' }]
+    },
+    {
+      id: 'yongcheng-jing', name: 'Yongcheng Jing', nativeName: '靜永程', since: '2026-09', relations: ['research advisor'],
+      note: 'My undergraduate thesis advisor. We explore how different forms of machine intelligence might learn and predict together.',
+      links: [{ label: 'Homepage', url: 'https://ycjing.github.io/' }],
+      relatedWorks: [{ slug: 'throb', label: 'throb' }]
+    },
+    {
+      id: 'yingchen-zhu', name: 'Yingchen Zhu', nativeName: '朱映宸', since: '2025-06', relations: ['idol', 'inspiration'],
+      note: 'Not everyone who leaves a trace in our lives is someone we have met. Somehow, his name even ended up in one of my research papers.',
+      links: [{ label: 'Baidu Baike', url: 'https://baike.baidu.com/item/%E6%9C%B1%E6%98%A0%E5%AE%B8/68696625' }]
+    }
+  ],
   album: []
 };
 
@@ -283,26 +286,11 @@ const aboutPreview = new URLSearchParams(location.search).get('about-preview');
 const isLocalPrototype = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname);
 const showAboutSamples = isLocalPrototype && aboutPreview === 'sample';
 const showSocialSamples = isLocalPrototype && aboutPreview !== 'configured';
-const aboutFixtures = {
-  news: ['Research update', 'Preprint release', 'Paper acceptance', 'Academic event', 'Internship update', 'Project milestone'].map((label, index, list) => ({
-    date: '2000-01-0' + (list.length - index),
-    displayDate: 'Sample ' + String(list.length - index).padStart(2, '0'),
-    title: label + ' placeholder',
-    href: label === 'Project milestone' ? '#project-reverse-capability' : ''
-  })),
-  experience: [
-    { period: 'Date pending', organization: 'Institution pending', role: 'Research experience placeholder', kind: 'Research', description: 'A brief description can be added here.' },
-    { period: 'Date pending', organization: 'Organization pending', role: 'Industry experience placeholder', kind: 'Industry' }
-  ],
-  collaborations: ['Adviser', 'Research collaborator', 'Long-term collaborator'].map(role => ({ name: 'Name pending', role, affiliation: 'Affiliation pending' })),
-  album: ['Research activity', 'Campus life', 'Music', 'Travel'].map((caption, index) => ({
-    caption: caption + ' · placeholder', ratio: index % 2 ? '4 / 5' : '4 / 3'
-  }))
-};
 
-function aboutLink(label, href) {
+function aboutLink(label, href, newTab = false) {
   const address = /^mailto:[^\s]+$/i.test(href || '') ? escapeText(href) : safeUrl(href);
-  return address ? '<a href="' + address + '">' + escapeText(label) + '</a>' : escapeText(label);
+  return address ? '<a href="' + address + '"' + (newTab ? ' target="_blank" rel="noopener noreferrer"' : '') +
+    '>' + escapeText(label) + '</a>' : escapeText(label);
 }
 
 function aboutDate(date) {
@@ -342,12 +330,12 @@ function socialIconLinks(config, preview) {
   const items = socialPlatforms.map(([id, label, drawing]) => {
     const url = config?.[id] || '';
     const href = /^mailto:[^\s]+$/i.test(url) ? escapeText(url)
-      : /^https?:\/\//i.test(url) ? safeUrl(url) : '';
+      : id === 'cv' || /^https?:\/\//i.test(url) ? safeUrl(url) : '';
     if (!href && !preview) return '';
     const icon = '<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">' + drawing + '</svg>';
     const name = href ? label : label + ' · URL pending';
     return '<li class="social-item">' + (href
-      ? '<a class="social-icon" href="' + href + '" aria-label="' + escapeText(label) + '">' + icon + '</a>'
+      ? '<a class="social-icon" href="' + href + '"' + (id === 'cv' ? ' target="_blank" rel="noopener noreferrer"' : '') + ' aria-label="' + escapeText(label) + '">' + icon + '</a>'
       : '<span class="social-icon social-pending" role="img" aria-disabled="true" aria-label="' + escapeText(name) + '">' + icon + '</span>') +
       '<span class="social-tooltip" aria-hidden="true">' + escapeText(name) + '</span></li>';
   }).join('');
@@ -359,8 +347,8 @@ function aboutIdentity(profile) {
     profile.chineseName ? '<span lang="zh-Hant">' + escapeText(profile.chineseName) + '</span>' : '',
     profile.ipa ? '<span class="about-ipa" lang="zh-fonipa">' + escapeText(profile.ipa) + '</span>' : '',
     profile.pronouns ? '<span class="about-pronouns">' + escapeText(profile.pronouns) + ' (' +
-      (safeUrl(profile.pronounsHref) ? aboutLink('What is this?', profile.pronounsHref)
-        : '<span class="pronouns-pending" title="Article link pending">What is this?</span>') + ')</span>' : ''
+      (safeUrl(profile.pronounsHref) ? aboutLink('why', profile.pronounsHref)
+        : '<span class="pronouns-pending" title="Article link pending">why</span>') + ')</span>' : ''
   ].filter(Boolean);
   return parts.length ? '<p class="about-name-note">' + parts.join(' · ') + '</p>' : '';
 }
@@ -385,31 +373,34 @@ function aboutProfile(profile) {
       (portrait.caption ? '<figcaption>' + escapeText(portrait.caption) + '</figcaption>' : '') + '</figure>' + socialLinks + '</div>' : '') + '</div>';
 }
 
-function aboutNews(items) {
+function aboutEvents(items) {
   if (!items.length) return '';
   const sorted = [...items].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  const monthFormat = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
   const list = rows => '<ul class="about-news">' + rows.map(item => '<li>' +
-    (item.displayDate ? '<span>' + escapeText(item.displayDate) + '</span>' : item.date ?
-      '<time datetime="' + escapeText(item.date) + '">' + escapeText(aboutDate(item.date)) + '</time>' : '<span></span>') +
-    '<span>' + aboutLink(item.title, item.href) + '</span></li>').join('') + '</ul>';
+    (item.date ? '<time datetime="' + escapeText(item.date.slice(0, 7)) + '">' +
+      escapeText(monthFormat.format(new Date(item.date.slice(0, 7) + '-01T00:00:00Z'))) + '</time>' : '<span></span>') +
+    '<span>' + escapeText(item.prefix) + aboutLink(item.title, item.href) + escapeText(item.suffix) +
+    (item.heart ? ' <svg class="event-heart" viewBox="0 0 9 8" role="img" aria-label="love"><path fill="currentColor" d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z"/></svg>' : '') +
+    escapeText(item.ending) + '</span></li>').join('') + '</ul>';
   return list(sorted.slice(0, 5)) + (sorted.length > 5 ?
-    '<details class="about-more"><summary>Show more</summary>' + list(sorted.slice(5)) + '</details>' : '');
+    '<details class="about-more"><summary>show more</summary>' + list(sorted.slice(5)) +
+      '<button type="button" class="about-collapse">show less</button></details>' : '');
 }
 
-function aboutExperience(items) {
-  if (!items.length) return '';
-  return '<ul class="about-experience">' + items.map(item => '<li><span>' + escapeText(item.period) +
-    '</span><div><h3>' + escapeText(item.organization) + '</h3><p>' + [item.role, item.kind].filter(Boolean).map(escapeText).join(' · ') +
-    '</p>' + (item.description ? '<p>' + escapeText(item.description) + '</p>' : '') + '</div></li>').join('') + '</ul>' +
-    '<p class="about-cv-link"><a href="#cv">CV</a></p>';
+function aboutExperience(items, cvHref) {
+  const rows = items.length ? '<ul class="about-experience">' + items.map(item => '<li><span>' +
+    (Array.isArray(item.period) ? item.period : [item.period]).map(escapeText).join('<br>') +
+    '</span><div><h3>' + aboutLink(item.organization, item.href, true) + '</h3><p>' + escapeText(item.role) +
+    '</p>' + (item.description ? '<p>' + escapeText(item.description) + '</p>' : '') + '</div></li>').join('') + '</ul>' : '';
+  const cv = safeUrl(cvHref);
+  return rows + (cv ? '<p class="about-cv-link"><a href="' + cv +
+    '" target="_blank" rel="noopener noreferrer">curriculum vitae</a></p>' : '');
 }
 
-function aboutPeople(items) {
-  if (!items.length) return '';
-  return '<ul class="about-people">' + items.map(item => '<li>' +
-    (item.portrait ? aboutImage(item.portrait, true) : '') +
-    '<h3>' + aboutLink(item.name, item.href) + '</h3>' +
-    [item.role, item.affiliation].filter(Boolean).map(text => '<p>' + escapeText(text) + '</p>').join('') + '</li>').join('') + '</ul>';
+function aboutThoseIKnow(items) {
+  return items.some(item => item.id && item.name?.trim()) ?
+    '<div class="known-index" id="those-i-know" tabindex="-1"><div class="known-names"></div><div class="known-details"></div></div>' : '';
 }
 
 function albumMeta(item) {
@@ -427,19 +418,18 @@ function aboutAlbum(items) {
 }
 
 const aboutPage = document.querySelector('[data-route="about"]');
-const aboutAlbumItems = showAboutSamples ? [...aboutContent.album, ...aboutFixtures.album] : aboutContent.album;
+const aboutAlbumItems = aboutContent.album;
 aboutPage.innerHTML = aboutProfile(aboutContent.profile) +
-  (showAboutSamples ? '<p class="about-sample-note">Layout preview · Sample rows and image placeholders are shown below.</p>' : '') +
-  aboutSection('News', aboutNews(showAboutSamples ? [...aboutContent.news, ...aboutFixtures.news] : aboutContent.news)) +
-  aboutSection('Education & Experience', aboutExperience(showAboutSamples ? [...aboutContent.experience, ...aboutFixtures.experience] : aboutContent.experience)) +
-  aboutSection('Collaborations', aboutPeople(showAboutSamples ? [...aboutContent.collaborations, ...aboutFixtures.collaborations] : aboutContent.collaborations)) +
-  aboutSection('Friends', aboutPeople(aboutContent.friends)) +
-  aboutSection('Mentorship', aboutPeople(aboutContent.mentorship)) +
-  aboutSection('Album', aboutAlbum(aboutAlbumItems)) +
-  '<div class="about-resources"><section id="publications" tabindex="-1"><h2>Publications</h2><a href="#works-research">Research index</a></section>' +
-  '<section id="cv" tabindex="-1"><h2>CV</h2><p>CV not included in this preview.</p></section>' +
-  '<section id="contact" tabindex="-1"><h2>Contact</h2><a href="https://github.com/mingjiebao">GitHub ↗</a></section>' +
-  '</div>';
+  aboutSection('things that happened', aboutEvents(aboutContent.events)) +
+  aboutSection('education & experience', aboutExperience(aboutContent.experience, aboutContent.profile.socialLinks.cv)) +
+  aboutSection('those i know', aboutThoseIKnow(aboutContent.thoseIKnow));
+
+aboutPage.querySelectorAll('.about-more').forEach(details => {
+  details.querySelector('.about-collapse').addEventListener('click', () => {
+    details.open = false;
+    details.querySelector('summary').focus({ preventScroll: true });
+  });
+});
 
 const lightbox = aboutPage.querySelector('dialog');
 if (lightbox) {
@@ -454,126 +444,18 @@ if (lightbox) {
   window.addEventListener('hashchange', () => { if (lightbox.open) lightbox.close(); });
 }
 
-/* A shared archive record also supplies the title and route for Home cells. */
-const writingCategories = {
-  research: 'Research Notes', technology: 'Technology', philosophy: 'Philosophy',
-  culture: 'Culture & Identity', arts: 'Music & Art', personal: 'Personal'
-};
-
+/* Reserved writing routes: no invented publication metadata or body copy. */
+const writingCategories = {};
 const articles = [
-  { slug: 'he-she-they-ze', title: 'He / She / They / Ze', subtitle: 'On pronouns, language, and identity.',
-    categories: ['culture'], tags: ['Language', 'Pronouns'], date: '', language: 'en',
-    body: [{ type: 'text', text: 'This page is reserved for the article on pronouns.' }] },
-  { slug: 'moral-policing', title: 'Moral Policing', subtitle: 'A note on norms and judgement.',
-    categories: ['culture', 'philosophy'], tags: ['Ethics', 'Culture'], date: '2026-11-18', minutes: 4, language: 'en',
-    body: [{ type: 'text', text: 'Sample entry. The essay will be added here.' }] },
-  { slug: 'notes-on-attention', title: 'Notes on Attention', subtitle: 'Fragments on what we notice and what we pass over.',
-    categories: ['philosophy', 'personal'], tags: ['Attention'], date: '2026-11-03', minutes: 5, language: 'en', toc: true, cover: { study: 'frames' },
-    body: [
-      { type: 'heading', id: 'opening', text: 'Opening' }, { type: 'footnote', text: 'Placeholder for the opening passage.', number: 1 },
-      { type: 'heading', id: 'fragments', text: 'Fragments' }, { type: 'quote', text: 'Placeholder for a selected passage.' }
-    ],
-    references: [{ label: 'Source pending' }], footnotes: ['Footnote placeholder.'] },
-  { slug: 'listening-notes', title: '一些聆聽筆記', subtitle: '關於音色、重複與留白的文章佔位。',
-    categories: ['arts'], tags: ['音樂', '聆聽'], date: '2026-10-12', minutes: 3, language: 'zh-Hant', cover: { study: 'lines' },
-    body: [{ type: 'text', text: '此頁為中文文章佔位，正文待補。' }] },
-  { slug: 'when-machines-hear', title: 'When Machines Hear Too Well', subtitle: 'Notes on human and machine perception.',
-    categories: ['research', 'technology'], tags: ['Perception', 'Audio'], date: '2026-09-22', minutes: 6, language: 'en',
-    body: [{ type: 'text', text: 'Research note placeholder. No results are reported here.' }] }
+  { slug: 'he-she-they-ze', title: 'He / She / They / Ze', categories: [], date: '', body: [] },
+  { slug: 'my-vision', title: 'My Vision', categories: [], date: '', body: [] }
 ];
-
-const archive = [...articles].sort((a, b) => b.date.localeCompare(a.date));
-const writingPage = document.querySelector('#writings');
+const archive = articles;
 const articlePage = document.querySelector('#article-detail');
 const articleRoute = contentHref;
-const categoryText = article => article.categories.map(key => writingCategories[key]).join(' · ');
-const languageText = article => ({ en: 'EN', 'zh-Hant': '中文' })[article.language] || article.language;
+const categoryText = article => (article.categories || []).map(key => writingCategories[key]).filter(Boolean).join(' · ');
 let renderedArticle = '';
-
-function articleMeta(article) {
-  return [
-    article.date ? '<time datetime="' + escapeText(article.date) + '">' + escapeText(aboutDate(article.date)) + '</time>' : '',
-    article.minutes ? article.minutes + ' min read' : '',
-    article.language ? escapeText(languageText(article)) : ''
-  ].filter(Boolean).join(' · ');
-}
-
-const vision = {
-  media: { study: 'lines', caption: 'Contour study · original prototype artwork' },
-  paragraphs: [
-    ['The opening passage is reserved for an approved personal statement. It can begin with a concrete observation and develop the questions that connect research and creative practice.'],
-    ['This space allows the essay to move from an example to a more sustained reflection. ', { emphasis: 'An italic passage can sit within the prose' }, ', alongside a link or a short note.', { note: 1 }],
-    ['The full essay will appear here when ready. Its format supports longer paragraphs and connections to the ', { label: 'writing archive', href: '#thoughts/writings' }, '.']
-  ],
-  references: [{ label: 'Reference details pending' }]
-};
-
-const furtherReading = [
-  { title: 'Book entry pending', author: 'Author to be added', summary: 'Placeholder for a book and a short reading annotation.' },
-  { title: 'Paper entry pending', author: 'Author to be added', summary: 'Placeholder for a paper, publication year, and source link.' },
-  { title: 'External work pending', author: 'Creator to be added', summary: 'Placeholder for an essay, artwork, or other source.' }
-];
-
-function thoughtArtwork(media, cover = false) {
-  const url = safeUrl(media.src);
-  if (url && !media.type) return mediaImage(media, url);
-  if (url && media.type) return projectBlock(media);
-  const height = cover ? 220 : 500;
-  const lines = Array.from({ length: 19 }, (_, i) => {
-    const y = height * (.14 + i * .039);
-    const bend = (i - 9) * height * .025;
-    return '<path d="M26 ' + y + ' C145 ' + (y + bend) + ' 236 ' + (y - bend) + ' 374 ' + y + '"/>';
-  }).join('');
-  const frames = Array.from({ length: 4 }, (_, i) =>
-    '<rect x="' + (68 + i * 36) + '" y="' + (32 + i * 19) + '" width="135" height="95"/>').join('');
-  return '<svg viewBox="0 0 400 ' + height + '" aria-hidden="true" fill="none" stroke="var(--color-muted)" stroke-width="1.3">' +
-    (media.study === 'frames' ? frames : lines) + '</svg>';
-}
-
-document.querySelector('#vision-media').innerHTML = '<figure class="vision-figure">' + thoughtArtwork(vision.media) +
-  mediaCaption(vision.media.caption) + '</figure>' +
-  (vision.references.length ? '<div class="vision-references"><h2>References</h2><ol>' +
-    vision.references.map((item, i) => '<li id="vision-reference-' + (i + 1) + '" tabindex="-1">' + aboutLink(item.label, item.href) + '</li>').join('') + '</ol></div>' : '');
-document.querySelector('#vision-body').innerHTML = vision.paragraphs.map(paragraph => '<p>' + paragraph.map(part => {
-  if (typeof part === 'string') return escapeText(part);
-  if (part.emphasis) return '<em>' + escapeText(part.emphasis) + '</em>';
-  if (part.note) return '<sup><a href="#vision-reference-' + part.note + '" aria-label="Vision note ' + part.note + '">' + part.note + '</a></sup>';
-  return aboutLink(part.label, part.href);
-}).join('') + '</p>').join('');
-document.querySelector('#further-reading').innerHTML = furtherReading.map(item =>
-  '<article class="reading-entry"><h3>' + aboutLink(item.title, item.href) + '</h3><p class="writing-meta">' +
-  [item.author, item.year].filter(Boolean).map(escapeText).join(' · ') + '</p><p>' + escapeText(item.summary) + '</p></article>').join('');
-
-const writingFilters = writingPage.querySelector('.writing-filters');
-const writingTags = [...new Set(articles.flatMap(article => article.tags || []))].sort();
-function filterSelect(key, label, options) {
-  return '<label>' + label + '<select name="' + key + '" aria-label="' + label + '">' + options.map(([value, text]) =>
-    '<option value="' + escapeText(value) + '">' + escapeText(text) + '</option>').join('') + '</select></label>';
-}
-writingFilters.innerHTML = filterSelect('category', 'Category', [['', 'All'], ...Object.entries(writingCategories)]) +
-  filterSelect('tag', 'Tag', [['', 'All'], ...writingTags.map(tag => [tag, tag])]) +
-  filterSelect('language', 'Language', [['', 'All'], ['en', 'English'], ['zh-Hant', '中文']]) +
-  filterSelect('order', 'Date', [['newest', 'Newest first'], ['oldest', 'Oldest first']]);
-writingFilters.addEventListener('change', showWriting);
-
-function showWriting() {
-  const value = name => writingFilters.querySelector('[name="' + name + '"]').value;
-  const category = value('category'), tag = value('tag'), language = value('language');
-  const entries = archive.filter(article =>
-    (!category || article.categories.includes(category)) &&
-    (!tag || article.tags?.includes(tag)) && (!language || article.language === language));
-  if (value('order') === 'oldest') {
-    entries.sort((a, b) => a.date && b.date ? a.date.localeCompare(b.date) : Number(!a.date) - Number(!b.date));
-  }
-  writingPage.querySelector('.writing-list').innerHTML = entries.length ? entries.map(article =>
-    '<article class="writing-row" lang="' + escapeText(article.language) + '"><a href="' + articleRoute(article) + '">' +
-    (article.cover ? '<div class="writing-cover">' + thoughtArtwork(article.cover, true) + '</div>' : '') +
-    '<div class="writing-card-text"><h3>' + escapeText(article.title) + '</h3>' +
-    '<p class="writing-meta">' + escapeText(article.author || 'Mingjie Bao') + ' · ' +
-    (article.date ? '<time datetime="' + escapeText(article.date) + '">' + escapeText(aboutDate(article.date)) + '</time>' : 'Undated') +
-    ' · Preview</p>' + (article.categories.length ? '<p class="writing-label">' + escapeText(categoryText(article)) + '</p>' : '') +
-    '</div></a></article>').join('') : '<p class="writing-empty">No entries match these filters.</p>';
-}
+function articleMeta(article) { return article.date ? '<time>' + escapeText(article.date) + '</time>' : ''; }
 
 function articleBlock(block, article) {
   switch (block.type) {
@@ -636,26 +518,32 @@ document.addEventListener('keydown', event => {
 
 function route() {
   let key = location.hash.slice(1);
+  if (/^works(?:-|\/)(research|design|music|experiments)$/.test(key)) {
+    archiveCategory = key.split(/[-/]/)[1];
+    key = 'works';
+    renderWorksArchive();
+  } else if (key === 'works') {
+    archiveCategory = 'all';
+    renderWorksArchive();
+  }
   if (key.startsWith('portfolio-')) {
     key = 'works';
     history.replaceState(null, '', '#works');
   }
-  const legacyCategory = key.startsWith('writing/') ? key.split('/')[1] : '';
-  if (key === 'vision' || key === 'writing' || legacyCategory) {
-    key = key === 'vision' ? 'thoughts' : 'thoughts/writings';
-    history.replaceState(null, '', '#' + key);
-    writingFilters.querySelector('[name="category"]').value = Object.hasOwn(writingCategories, legacyCategory) ? legacyCategory : '';
-  }
+  const thoughtAliases = { vision: 'node/my-vision', 'article-my-vision': 'node/my-vision', 'article-he-she-they-ze': 'node/he-she-they-ze', writing: 'index' };
+  if (Object.hasOwn(thoughtAliases, key)) key = 'thoughts/' + thoughtAliases[key];
+  if (key.startsWith('writing/') || key === 'thoughts/writings') key = 'thoughts/index';
+  const previousPage = active;
   const [pageKey, subKey] = key.split('/');
+  const knownEntry = pageKey === 'about' && subKey === 'those-i-know';
   const legacyEntry = ['project-moral-policing', 'project-notes-on-attention'].includes(pageKey);
   const record = contentByRoute.get(legacyEntry ? 'article-' + pageKey.slice(8) : pageKey);
   if (legacyEntry && record) history.replaceState(null, '', contentHref(record));
   const article = record?.kind === 'article' ? record : null;
   const project = record?.kind === 'project' ? record : null;
-  const target = document.getElementById(pageKey === 'thoughts' && subKey ? subKey : key);
+  const target = document.getElementById(knownEntry ? 'those-i-know' : pageKey === 'thoughts' && subKey ? subKey : key);
   const parent = target?.closest('main > section');
   active = article ? 'article-detail' : pageKey === 'thoughts' ? 'thoughts' : project ? 'project' : parent?.dataset.route ?? parent?.id ?? (routeViews.has(pageKey) ? pageKey : 'home');
-  if (active === 'thoughts') showWriting();
   if (article) showArticle(article);
   if (project) showProject(project);
 
@@ -677,6 +565,8 @@ function route() {
   if (articleAnchor && articlePage.contains(articleAnchor)) {
     articleAnchor.focus({ preventScroll: true });
     articleAnchor.scrollIntoView();
+  } else if (knownEntry && previousPage === 'about') {
+    // Entry-to-entry navigation preserves the current reading position.
   } else if (target && parent && target !== parent) {
     target.focus({ preventScroll: true });
     target.scrollIntoView();
@@ -686,45 +576,64 @@ function route() {
   syncField();
 }
 
-/* The field reuses real project routes and clearly marked preview records. */
-const previewRecords = {
-  throb: ['throb', 'Creative project'],
-  modellect: ['Modellect', 'Research idea'],
-  blindguide: ['BlindGuide', 'Project preview'],
-
-
-  'small-worlds': ['Small Worlds', 'Research idea']
-};
-for (const [id, [title, category]] of Object.entries(previewRecords)) {
-  projects[id] = {
-    title, art: 'ink',
-    detail: { introduction: 'Preview entry. Project material has not been added.', facts: { Category: category }, modules: [] }
-  };
-}
-
 projects['reverse-capability'].homeAudio = {
   src: 'human-study-audio/hipi/hipi_001.wav',
-  label: 'Hipi study stimulus 001',
-  title: 'When Being Wrong Is Right'
+  label: 'Hipi study stimulus 001', title: 'When Being Wrong Is Right'
 };
-for (const [slug, title] of [
-  ['we-have-a-history', 'We Have a History.'],
-  ['whatever-we-are', 'Whatever We Are'],
-  ['symbolic-automata', 'symbolic automata'],
-  ['mbu', 'Mingjie Bao University']
-]) {
-  projects[slug] = {
-    title, art: 'ink', status: 'Content pending',
-    detail: { introduction: 'Project material has not been configured yet.', modules: [] }
-  };
-}
-catalog[0].items.push('we-have-a-history', 'whatever-we-are', 'throb');
-catalog.find(group => group.id === 'music').items.push('symbolic-automata');
-catalog.find(group => group.id === 'experiments').items.push('mbu');
 
 /* Shared identity and destination contract. Sections contain references, never copies. */
 function contentHref(record) {
   return '#' + record.kind + '-' + record.slug;
+}
+
+function initializeWorksArchive() {
+  const controls = document.querySelector('.archive-filters');
+  controls.innerHTML = workCategories.map(([category, label]) =>
+    '<button type="button" data-category="' + category + '" aria-pressed="' + (category === archiveCategory) + '">' +
+    escapeText(label) + ' <span class="archive-count">' +
+    works.filter(work => category === 'all' || work.categories.includes(category)).length + '</span></button>').join('');
+  controls.addEventListener('click', event => {
+    const button = event.target.closest('[data-category]');
+    if (!button) return;
+    archiveCategory = button.dataset.category;
+    history.pushState(null, '', '#works' + (archiveCategory === 'all' ? '' : '/' + archiveCategory));
+    renderWorksArchive();
+  });
+  document.querySelector('.archive-modes').addEventListener('click', event => {
+    const button = event.target.closest('[data-view]');
+    if (!button) return;
+    archiveMode = button.dataset.view;
+    renderWorksArchive();
+  });
+  renderWorksArchive();
+}
+
+function archiveMedia(work) {
+  const cover = typeof work.cover === 'string' ? { src: work.cover, alt: work.title } : work.cover;
+  if (cover?.src && safeUrl(cover.src)) return '<a class="archive-cover" href="' + contentHref(work) + '">' + mediaImage({ ...cover, alt: cover.alt || work.title }) + '</a>';
+  const media = (work.media || []).find(item => ['image', 'audio', 'video'].includes(item.type) && safeUrl(item.src));
+  if (media?.type === 'image') return '<a class="archive-cover" href="' + contentHref(work) + '">' + mediaImage({ ...media, alt: media.alt || work.title }) + '</a>';
+  if (media?.type === 'audio') return '<audio class="archive-audio" controls preload="none" aria-label="' + escapeText(media.label || work.title) + '" src="' + safeUrl(media.src) + '"></audio>';
+  if (media?.type === 'video') return '<video class="archive-video" controls preload="none" aria-label="' + escapeText(media.label || work.title) + '" src="' + safeUrl(media.src) + '"></video>';
+  const preview = work.interactive;
+  if (preview?.src && safeUrl(preview.src)) return '<iframe class="archive-interactive" loading="lazy" sandbox="allow-scripts" title="' + escapeText(preview.label || work.title) + '" src="' + safeUrl(preview.src) + '"></iframe>';
+  return '';
+}
+
+function renderWorksArchive() {
+  const root = document.querySelector('#works-archive');
+  if (!root) return;
+  pauseMedia(root);
+  const visible = works.filter(work => archiveCategory === 'all' || work.categories.includes(archiveCategory));
+  root.className = 'works-archive archive-' + archiveMode;
+  root.innerHTML = visible.map(work => '<article class="archive-entry">' +
+    (archiveMode === 'gallery' ? archiveMedia(work) : '') +
+    '<div class="archive-title"><h2><a href="' + contentHref(work) + '">' + escapeText(work.title) + '</a></h2>' +
+    (work.shortDescription ? '<p>' + escapeText(work.shortDescription) + '</p>' : '') + '</div>' +
+    (work.medium ? '<p class="archive-medium">' + escapeText(work.medium) + '</p>' : '') + '</article>').join('');
+  document.querySelectorAll('[data-category]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === archiveCategory)));
+  document.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === archiveMode)));
+  document.querySelector('#archive-result').textContent = visible.length + (visible.length === 1 ? ' work' : ' works');
 }
 const contentBySlug = new Map();
 const contentByRoute = new Map();
@@ -737,12 +646,7 @@ function registerContent(kind, slug, record) {
 Object.entries(projects).forEach(([id, project]) => registerContent('project', id, project));
 articles.forEach(article => registerContent('article', article.slug, article));
 
-document.querySelector('#catalog-links').innerHTML = catalog.map(item =>
-  '<li><a href="#works-' + item.id + '">' + item.title + '</a></li>').join('');
-document.querySelector('#work-sections').innerHTML = catalog.map(item =>
-  '<section class="work-section" id="works-' + item.id + '" tabindex="-1"><h2>' + item.title + '</h2>' +
-  (item.groups ? item.groups.map(group => '<h3 class="work-group">' + group.title + '</h3>' + entries(group.items, item.layout)).join('') : entries(item.items, item.layout)) +
-  '</section>').join('');
+initializeWorksArchive();
 
 function syncField() {
   document.dispatchEvent(new Event('studio-route'));

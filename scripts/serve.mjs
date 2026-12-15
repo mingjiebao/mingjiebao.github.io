@@ -13,6 +13,7 @@ const types = {
   ".svg": "image/svg+xml",
   ".woff2": "font/woff2",
   ".png": "image/png",
+  ".pdf": "application/pdf",
   ".jpg": "image/jpeg",
   ".wav": "audio/wav",
   ".xml": "application/xml",

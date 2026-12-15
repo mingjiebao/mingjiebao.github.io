@@ -158,11 +158,13 @@
     }
   }
 
-  function position(item, left, top) {
+  function position(item, left, top, unrestricted = item.moved) {
     const homeBox = home.getBoundingClientRect();
     const controls = home.querySelector('.desktop-controls').getBoundingClientRect();
-    const minimumTop = document.querySelector('body > header').offsetHeight + 8;
-    const maximumTop = Math.max(minimumTop, controls.top - homeBox.top - item.element.offsetHeight - 12);
+    const minimumTop = unrestricted ? 0 : document.querySelector('body > header').offsetHeight + 8;
+    const maximumTop = unrestricted
+      ? home.clientHeight - item.bar.offsetHeight - 8
+      : Math.max(minimumTop, controls.top - homeBox.top - item.element.offsetHeight - 12);
     const maximumLeft = Math.max(0, desktop.clientWidth - item.element.offsetWidth - 5);
     item.element.style.left = Math.min(Math.max(left, 0), maximumLeft) + 'px';
     item.element.style.top = Math.min(Math.max(top, minimumTop), maximumTop) + 'px';

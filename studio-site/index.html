@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Mingjie Bao</title><link rel="icon" href="assets/monogram.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="assets/home-desktop.css"><script src="studio.js" defer></script><script src="assets/home-desktop.js" defer></script><script src="assets/portrait-optics.js" defer></script><script src="assets/cursor-light-field.js" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Mingjie Bao</title><link rel="icon" href="assets/monogram.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="assets/home-desktop.css"><script src="studio.js" defer></script><script src="assets/known-index.js" defer></script><script src="assets/home-desktop.js" defer></script><script src="assets/portrait-optics.js" defer></script><script src="assets/cursor-light-field.js" defer></script><link rel="stylesheet" href="assets/thought-graph.css"><script src="assets/thought-graph-data.js" defer></script><script src="assets/thought-graph.js" defer></script></head>
 <body class="landing" id="top">
 
-<header><a class="site-logo" href="#home" aria-label="Mingjie Bao — Home"><img class="site-symbol" src="assets/monogram.svg" width="36" height="36" alt=""></a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#works">Works</a><a href="#thoughts">Thoughts</a><a href="#about">About</a></nav></header>
+<header><a class="site-logo" href="#home" aria-label="Mingjie Bao — Home"><img class="site-symbol" src="assets/monogram.svg" width="36" height="36" alt=""></a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="#home">home</a><a href="#works">works</a><a href="#thoughts">thoughts</a><a href="#about">about</a></nav></header>
 <main>
 <section id="view-home" data-route="home" class="field-home">
   <canvas class="home-art" aria-hidden="true"></canvas>
@@ -16,25 +16,28 @@
   </div>
 </section>
 <section id="view-works" data-route="works" class="interior works" hidden>
-  <div class="works-index">
-    <h1>Works</h1>
-    <nav aria-labelledby="catalog-heading"><h2 id="catalog-heading">Catalog</h2><ul id="catalog-links"></ul></nav>
+  <div class="archive-heading"><h1>Works</h1></div>
+  <div class="archive-controls">
+    <div class="archive-filters" role="group" aria-label="Filter works"></div>
+    <div class="archive-modes" role="group" aria-label="View mode">
+      <button type="button" data-view="index" aria-pressed="true">index</button>
+      <button type="button" data-view="gallery" aria-pressed="false">gallery</button>
+    </div>
   </div>
-  <p class="works-preview-note">Prototype entries</p><div id="work-sections"></div>
+  <p id="archive-result" class="archive-result" role="status" aria-live="polite"></p>
+  <div id="works-archive" class="works-archive archive-index"></div>
 </section>
 <section id="view-thoughts" data-route="thoughts" class="thoughts-page" aria-label="Thoughts" hidden>
-  <section class="thoughts-vision" aria-labelledby="vision-heading">
-    <div id="vision-media"></div>
-    <div class="vision-essay"><h1 id="vision-heading">My Vision</h1><div id="vision-body"></div></div>
-  </section>
-  <section id="writings" class="thoughts-section" tabindex="-1" aria-labelledby="writings-heading">
-    <div class="thoughts-section-head"><h2 id="writings-heading">Writings</h2><details class="writing-controls"><summary>Filter &amp; sort</summary><div class="writing-filters"></div></details></div>
-    <div class="writing-list" aria-live="polite"></div>
-  </section>
-  <section class="thoughts-section" aria-labelledby="further-heading"><h2 id="further-heading">Further Reading</h2><div id="further-reading"></div></section>
+  <div class="constellation-heading"><h1>Thoughts</h1><div class="thought-views" role="group" aria-label="Thoughts view"><button type="button" data-thought-view="graph" aria-pressed="true">graph</button><span>/</span><button type="button" data-thought-view="index" aria-pressed="false">index</button></div></div>
+  <div class="constellation-space">
+    <div class="thought-map"><svg id="thought-svg" role="group" aria-label="Thought graph. Drag to pan, scroll to zoom; select a node to read. Use arrow keys to pan, plus or minus to zoom." tabindex="0"><g class="thought-world"><g class="thought-edges"></g><g class="thought-nodes"></g></g></svg></div>
+    <div class="thought-index" hidden><div class="thought-index-controls"><label>search<input type="search" id="thought-search" autocomplete="off" placeholder="find a thought"></label><label>type<select id="thought-type"><option value="">all types</option><option>concept</option><option>writing</option><option>fragment</option><option>work</option><option>reference</option></select></label></div><div class="thought-index-list"></div><p class="thought-index-status" role="status" aria-live="polite"></p></div>
+    <aside id="thought-reader" class="thought-panel" aria-label="Selected thought" hidden><button type="button" class="thought-close" aria-label="Close thought">×</button><div class="thought-panel-body"></div></aside>
+  </div>
+  <div class="thought-tools"><div class="thought-legend" aria-label="Node types"><span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor"/></svg>concept</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 14 8 8 14 2 8Z"/></svg>writing</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg>fragment</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12"/></svg>work</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 14 14 2 14Z"/></svg>reference</span></div><div class="thought-map-tools"><button type="button" data-thought-action="out" aria-label="Zoom out">−</button><button type="button" data-thought-action="in" aria-label="Zoom in">+</button><button type="button" data-thought-action="fit">fit</button><button type="button" data-thought-action="local" aria-pressed="false" disabled>local graph</button></div></div>
 </section>
 <section id="article-detail" class="article-page" hidden></section>
 <section id="view-about" data-route="about" class="about-page" hidden></section>
 <section id="project" class="project-layout" hidden></section></main>
-<footer><span class="footer-name">Mingjie Bao</span><p class="footer-notice">2026 Mingjie Bao. <a href="https://creativecommons.org/publicdomain/zero/1.0/">No rights reserved.</a></p></footer>
+<footer><p class="footer-notice">2026 Mingjie Bao. <a href="https://creativecommons.org/publicdomain/zero/1.0/">No rights reserved.</a></p></footer>
 </body></html>

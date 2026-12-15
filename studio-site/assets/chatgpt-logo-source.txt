@@ -1,0 +1,6 @@
+Official unmodified OpenAI Blossom asset used to identify ChatGPT.
+Source: https://cdn.openai.com/brand/openai-logos.zip
+Archive entry: OpenAI-logos/SVGs/OAI_OpenAI-Blossom_Black.svg
+Retrieved: 2026-12-16
+Brand guidelines and usage terms: https://openai.com/brand/
+The logo is a trademark of OpenAI. It is not covered by the site's CC0 dedication.
