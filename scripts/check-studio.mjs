@@ -24,13 +24,14 @@ try {
   const failures = [];
   page.on("pageerror", error => failures.push(error.message));
   await page.goto(url);
-  await page.locator(".field-cell").first().waitFor();
+  await page.locator(".desktop-window").first().waitFor();
   assert.deepEqual(await page.locator("#nav a").allTextContents(), ["Home", "Works", "Thoughts", "About"]);
   for (const file of ["assets/monogram.svg", "studio.js", "style.css"]) {
     assert.ok((await page.request.get(url + file)).ok(), file);
   }
+  await page.goto(url + '#thoughts');
   await page.evaluate(() => document.fonts.ready);
-  assert.ok(await page.evaluate(() => document.fonts.check('20px "Space Grotesk"') && document.fonts.check('20px "Satoshi"')));
+  assert.ok(await page.evaluate(() => document.fonts.check('20px "PixelMplus12"')));
   await page.goto(url + "research/reverse-capability/");
   await page.getByRole("heading", { name: "Reverse-Capability", exact: true }).waitFor();
   await page.goto(url + "#thoughts");

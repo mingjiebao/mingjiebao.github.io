@@ -13,6 +13,7 @@ const types = {
   ".svg": "image/svg+xml",
   ".woff2": "font/woff2",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
   ".wav": "audio/wav",
   ".xml": "application/xml",
   ".txt": "text/plain",
@@ -41,6 +42,7 @@ http
       const data = await readFile(file);
       res.writeHead(200, {
         "Content-Type": types[extname(file)] || "application/octet-stream",
+        "Cache-Control": "no-store",
       });
       res.end(data);
     } catch {

@@ -1,16 +1,19 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Mingjie Bao</title><link rel="icon" href="assets/monogram.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script src="studio.js" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Mingjie Bao</title><link rel="icon" href="assets/monogram.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="assets/home-desktop.css"><script src="studio.js" defer></script><script src="assets/home-desktop.js" defer></script><script src="assets/portrait-optics.js" defer></script><script src="assets/cursor-light-field.js" defer></script></head>
 <body class="landing" id="top">
 
-<header><a class="site-name" href="#home"><img class="site-symbol" src="assets/monogram.svg" width="36" height="36" alt=""><span>Mingjie Bao</span></a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#works">Works</a><a href="#thoughts">Thoughts</a><a href="#about">About</a></nav></header>
+<header><a class="site-logo" href="#home" aria-label="Mingjie Bao — Home"><img class="site-symbol" src="assets/monogram.svg" width="36" height="36" alt=""></a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#works">Works</a><a href="#thoughts">Thoughts</a><a href="#about">About</a></nav></header>
 <main>
 <section id="view-home" data-route="home" class="field-home">
-  <div class="field-toolbar">
-    <h1>Index</h1>
-    <button class="field-toggle" type="button" aria-pressed="false">Pause motion</button>
+  <canvas class="home-art" aria-hidden="true"></canvas>
+  <div class="home-identity"><h1>MINGJIE<br>BAO</h1><p>PERSONAL SYSTEM</p></div>
+  <div class="home-windows" aria-label="Selected projects desktop"></div>
+  <div class="desktop-controls">
+    <button type="button" class="desktop-motion" aria-pressed="false">Pause motion</button>
+    <button type="button" class="desktop-reset">Reset Desktop</button>
+    <details class="desktop-reopen"><summary>Reopen windows</summary><div></div></details>
   </div>
-  <div class="content-field" aria-label="Research, writing, music, and engineering"></div>
 </section>
 <section id="view-works" data-route="works" class="interior works" hidden>
   <div class="works-index">
@@ -33,5 +36,5 @@
 <section id="article-detail" class="article-page" hidden></section>
 <section id="view-about" data-route="about" class="about-page" hidden></section>
 <section id="project" class="project-layout" hidden></section></main>
-<footer><span>Mingjie Bao</span><div class="footer-links"><a href="#thoughts/writings">Thoughts</a><a href="#publications">Publications</a><a href="#cv">CV</a><a href="#contact">Contact</a></div></footer>
+<footer><span class="footer-name">Mingjie Bao</span><p class="footer-notice">2026 Mingjie Bao. <a href="https://creativecommons.org/publicdomain/zero/1.0/">No rights reserved.</a></p></footer>
 </body></html>
