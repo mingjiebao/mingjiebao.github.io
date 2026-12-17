@@ -25,7 +25,7 @@ try {
   page.on("pageerror", error => failures.push(error.message));
   await page.goto(url);
   await page.locator(".desktop-window").first().waitFor();
-  assert.deepEqual(await page.locator("#nav a").allTextContents(), ["home", "works", "thoughts", "about"]);
+  assert.deepEqual(await page.locator("#nav a").allTextContents(), ["home", "works", "constellation", "about"]);
   for (const file of ["assets/monogram.svg", "studio.js", "style.css"]) {
     assert.ok((await page.request.get(url + file)).ok(), file);
   }
@@ -34,9 +34,29 @@ try {
   assert.ok(await page.evaluate(() => document.fonts.check('20px "PixelMplus12"')));
   await page.goto(url + "research/reverse-capability/");
   await page.getByRole("heading", { name: "When Being Wrong Is Right", exact: true }).waitFor();
+  await page.goto(url + '#project-we-have-a-history');
+  await page.getByRole('tab', { name: 'Shared Language', exact: true }).click();
+  await page.locator('[data-language-step="3"]').click();
+  await page.locator('.history-reveal').click();
+  assert.match(await page.locator('#history-answer').innerText(), /gɯd/);
+  assert.equal(await page.locator('.episode-record').count(), 12);
+  assert.equal(await page.locator('.reflective-note').count(), 6);
+  assert.equal(await page.locator('.project-personal-note').count(), 0);
+  assert.equal(await page.locator('.project-connection-lists a').count(), 11);
+  await page.goto(url + '#project-whatever-we-are');
+  await page.getByRole('checkbox', { name: 'Debug a program', exact: true }).check();
+  await page.getByRole('button', { name: 'Lover', exact: true }).click();
+  assert.equal(await page.locator('.whatever-relation-label').innerText(), 'Lover');
+  assert.equal(await page.locator('.whatever-activities input:disabled').count(), 0);
+  await page.getByRole('button', { name: 'Leave unanswered', exact: true }).click();
+  assert.equal(await page.locator('.whatever-relation-label').innerText(), 'Whatever we are.');
+  assert.ok(await page.getByRole('checkbox', { name: 'Debug a program', exact: true }).isChecked());
+  assert.equal(await page.locator('.whatever-passage').count(), 6);
+  assert.equal(await page.locator('.project-connection-lists a').count(), 9);
   await page.goto(url + "#thoughts");
+  await page.locator('[data-thought-view="graph"]').click();
   await page.locator(".thought-node").first().waitFor();
-  assert.equal(await page.locator('.thought-node').count(), 26);
+  assert.equal(await page.locator('.thought-node').count(), 37);
   await page.locator('.thought-node[data-node="relationships"]').click();
   assert.ok(await page.locator('.thought-panel').isVisible());
   await page.getByRole('button', { name: 'Close thought' }).click();

@@ -1,9 +1,9 @@
 /* Single ordered archive. Empty optional fields are omitted from every view. */
 const works = [
-  { id: 'we-have-a-history', title: 'We Have a History', categories: ['research'], medium: 'paper', year: '2026' },
+  historyProject,
   { id: 'personal-system', title: 'Personal System', categories: ['design', 'experiments'], medium: 'interactive web', year: '2026–' },
-  { id: 'reverse-capability', title: 'When Being Wrong Is Right', categories: ['research', 'experiments'], medium: 'paper / audio', year: '2026', media: [{ type: 'audio', src: 'human-study-audio/hipi/hipi_001.wav', label: 'Hipi study stimulus 001' }] },
-  { id: 'whatever-we-are', title: 'Whatever We Are', categories: ['research'], medium: 'paper', year: '2026' },
+  reverseProject,
+  whateverProject,
   { id: 'im-a-ratlike-m0use', title: "i'm a ratlike m0use", categories: ['music'], medium: 'EP', year: '2026', links: [{ label: 'Bandcamp', url: 'https://mijxe.bandcamp.com/album/im-a-ratlike-m0use' }] },
   { id: 'throb', title: 'throb', categories: ['research'], medium: 'research', year: '2026–' },
   { id: 'modellect', title: 'Modellect', categories: ['research'], medium: 'research', year: '2026–' },
@@ -18,7 +18,8 @@ const works = [
   { id: 'mbu', title: 'Mingjie Bao University', categories: ['experiments'], medium: 'imaginary institution' }
 ];
 /* Optional record fields: subtitle, shortDescription, description, status, cover,
-   credits, links, media, interactive, sections (ordered modules), relatedWorks.
+   credits, links, media, interactive, sections (ordered modules), relatedWorks,
+   date, authors, contribution, affiliation, question, featured, abstract, personalNote, connections.
    projects is an identity map over the same objects, not a second collection. */
 const projects = Object.fromEntries(works.map(work => [work.id, work]));
 const workCategories = [
@@ -49,7 +50,7 @@ function safeUrl(value) {
 function projectLinks(links) {
   return '<ul class="project-links">' + links.map(({ label, url }) => {
     const href = safeUrl(url);
-    return '<li>' + (href ? '<a href="' + href + '">' + escapeText(label) + ' ↗</a>'
+    return '<li>' + (href ? '<a target="_blank" rel="noopener noreferrer" href="' + href + '">' + escapeText(label) + ' ↗</a>'
       : '<span>' + escapeText(label) + ' · Pending</span>') + '</li>';
   }).join('') + '</ul>';
 }
@@ -157,21 +158,41 @@ function pauseMedia(view) {
 }
 
 function showProject(project) {
-  pauseMedia(document.querySelector('#project'));
+  const root = document.querySelector('#project');
+  if (root.dataset.renderedWork === project.id) return;
+  root.dataset.renderedWork = project.id;
+  pauseMedia(root);
   const content = project.detail ?? {};
   const introduction = content.introduction ?? project.description;
   const modules = content.modules ?? project.sections ?? [];
+  const rich = !!(project.featured || project.abstract || project.subtitle);
+  root.classList.toggle('project-editorial', rich);
+  root.classList.toggle('project-essay', project.layout === 'essay');
   const facts = Object.entries(content.facts ?? { Medium: project.medium, Year: project.year, Status: project.status }).filter(([, value]) => value);
-  const body = modules.map(module => '<section class="project-module">' +
+  const body = modules.map(module => projectFeatures.section(module) || '<section class="project-module">' +
     (module.title ? '<h2>' + escapeText(module.title) + '</h2>' : '') +
-    module.blocks.map(block => projectBlock(block, project)).join('') + '</section>').join('');
-  document.querySelector('#project').innerHTML = '<article>' +
-    '<div class="project-heading"><h1>' + escapeText(project.title) + '</h1>' +
+    (module.blocks || []).map(block => projectBlock(block, project)).join('') + '</section>').join('');
+  const links = content.links ?? project.links ?? [];
+  root.innerHTML = '<article>' +
+    (rich ? '<a class="project-back" href="#works">← Back to works</a>' : '') +
+    '<div class="project-heading">' +
+    (rich ? '<p class="project-kicker">' + escapeText([...(project.categories || []).map(category => workCategories.find(([id]) => id === category)?.[1]), project.medium, project.dateLabel].filter(Boolean).join(' / ')) + '</p>' : '') +
+    '<h1>' + escapeText(project.title) + '</h1>' +
+    (project.subtitle ? '<p class="project-subtitle">' + escapeText(project.subtitle) + '</p>' : '') +
+    (project.authors?.length ? '<p class="project-authors">' + project.authors.map(escapeText).join(' &amp; ') + '</p>' : '') +
+    (project.contribution || project.affiliation ? '<p class="project-contribution">' + [project.contribution, project.affiliation].filter(Boolean).map(escapeText).join(' · ') + '</p>' : '') +
+    (project.correspondingAuthor ? '<p class="project-contribution">Corresponding author: ' + escapeText(project.correspondingAuthor) + '</p>' : '') +
+    (rich && project.status ? '<p class="project-publication-status">' + escapeText(project.status) + (project.doi ? ' · DOI: ' + escapeText(project.doi) : project.arxiv ? ' · arXiv: ' + escapeText(project.arxiv) : '') + '</p>' : '') +
     (introduction ? '<p class="project-intro">' + escapeText(introduction) + '</p>' : '') +
-    (facts.length ? '<dl>' + facts.map(([label, value]) => '<div><dt>' + escapeText(label) +
-      '</dt><dd>' + escapeText(value) + '</dd></div>').join('') + '</dl>' : '') +
-    ((content.links ?? project.links)?.length ? projectLinks(content.links ?? project.links) : '') + '</div>' + body +
+    (!rich && facts.length ? '<dl>' + facts.map(([label, value]) => '<div><dt>' + escapeText(label) + '</dt><dd>' + escapeText(value) + '</dd></div>').join('') + '</dl>' : '') +
+    (links.length ? projectLinks(links) : '') +
+    (project.question ? '<p class="project-question"><em>' + escapeText(project.question) + '</em></p>' : '') + '</div>' +
+    projectFeatures.featured(project.featured) +
+    (project.abstract ? '<section class="project-module project-abstract"><h2>Abstract</h2><p>' + escapeText(project.abstract) + '</p></section>' : '') + body +
+    (project.personalNote?.trim() ? '<section class="project-module project-personal-note"><h2>Personal note</h2><p>' + escapeText(project.personalNote) + '</p></section>' : '') +
+    (project.connections || project.relatedWorks?.length ? '<section class="project-module project-connections" data-work="' + escapeText(project.id) + '"><h2>Connections</h2><div class="project-connection-content"></div></section>' : '') +
     '<div class="project-return"><a class="inline" href="#works">← All Works</a></div></article>';
+  projectFeatures.mount(root);
 }
 
 /* About sections render only when their data is present. */
@@ -484,7 +505,7 @@ function showArticle(article) {
   const notes = article.footnotes?.length ? '<section><h2>Footnotes</h2><ol>' + article.footnotes.map((text, i) =>
     '<li id="footnote-' + (i + 1) + '" tabindex="-1">' + escapeText(text) + '</li>').join('') + '</ol></section>' : '';
   const adjacent = [[archive[index + 1], '← Previous article'], [archive[index - 1], 'Next article →']];
-  articlePage.innerHTML = '<a class="writing-back" href="#thoughts/writings">← Back to Writings</a>' +
+  articlePage.innerHTML = '<a class="writing-back" href="#constellation/index">← Back to constellation</a>' +
     '<article class="writing-article" lang="' + escapeText(article.language) + '"><header class="article-heading">' +
     '<p class="writing-label">' + escapeText(categoryText(article)) + '</p><h1>' + escapeText(article.title) + '</h1>' +
     (article.subtitle ? '<p class="article-subtitle">' + escapeText(article.subtitle) + '</p>' : '') +
@@ -518,6 +539,10 @@ document.addEventListener('keydown', event => {
 
 function route() {
   let key = location.hash.slice(1);
+  if (/^(?:episode-e\d{2}|note-\d{2})$/.test(key)) {
+    key = 'project-we-have-a-history/' + key;
+    history.replaceState(null, '', '#' + key);
+  }
   if (/^works(?:-|\/)(research|design|music|experiments)$/.test(key)) {
     archiveCategory = key.split(/[-/]/)[1];
     key = 'works';
@@ -531,6 +556,7 @@ function route() {
     history.replaceState(null, '', '#works');
   }
   const thoughtAliases = { vision: 'node/my-vision', 'article-my-vision': 'node/my-vision', 'article-he-she-they-ze': 'node/he-she-they-ze', writing: 'index' };
+  if (key === 'constellation' || key.startsWith('constellation/')) key = key.replace(/^constellation/, 'thoughts');
   if (Object.hasOwn(thoughtAliases, key)) key = 'thoughts/' + thoughtAliases[key];
   if (key.startsWith('writing/') || key === 'thoughts/writings') key = 'thoughts/index';
   const previousPage = active;
@@ -553,16 +579,20 @@ function route() {
     if (!view.hidden && view !== currentView) view.querySelectorAll('audio,video').forEach(player => player.pause());
     view.hidden = view !== currentView;
   });
-  const current = article ? 'thoughts' : project ? 'works' : active;
+  const current = article || active === 'thoughts' ? 'constellation' : project ? 'works' : active;
   nav.querySelectorAll('a').forEach(link => {
     if (link.hash === '#' + current) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
   document.title = (article?.title || project?.title || (active === 'home' ? '' :
-    active[0].toUpperCase() + active.slice(1))) + (active === 'home' ? '' : ' | ') + 'Mingjie Bao';
+    active === 'thoughts' ? 'Constellation' : active[0].toUpperCase() + active.slice(1))) + (active === 'home' ? '' : ' | ') + 'Mingjie Bao';
   toggleMenu(false);
   const articleAnchor = article && subKey ? document.getElementById(subKey) : null;
-  if (articleAnchor && articlePage.contains(articleAnchor)) {
+  const projectAnchor = project && subKey ? projectFeatures.anchor(document.querySelector('#project'), subKey) : null;
+  if (projectAnchor) {
+    projectAnchor.focus({ preventScroll: true });
+    projectAnchor.scrollIntoView({ block: 'start' });
+  } else if (articleAnchor && articlePage.contains(articleAnchor)) {
     articleAnchor.focus({ preventScroll: true });
     articleAnchor.scrollIntoView();
   } else if (knownEntry && previousPage === 'about') {
@@ -609,6 +639,8 @@ function initializeWorksArchive() {
 }
 
 function archiveMedia(work) {
+  const nativeCover = projectFeatures.cover(work);
+  if (nativeCover) return nativeCover;
   const cover = typeof work.cover === 'string' ? { src: work.cover, alt: work.title } : work.cover;
   if (cover?.src && safeUrl(cover.src)) return '<a class="archive-cover" href="' + contentHref(work) + '">' + mediaImage({ ...cover, alt: cover.alt || work.title }) + '</a>';
   const media = (work.media || []).find(item => ['image', 'audio', 'video'].includes(item.type) && safeUrl(item.src));

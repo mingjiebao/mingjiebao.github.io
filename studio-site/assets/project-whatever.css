@@ -1,0 +1,42 @@
+/* A quieter reading layout for this conceptual paper only. */
+.project-essay { width:min(100%,calc(var(--container-reading) + 2 * var(--page-gutter))); }
+.project-essay .project-heading h1 { font-size:clamp(32px,4vw,48px); }
+.project-essay .project-subtitle { font-size:clamp(20px,2.1vw,26px); }
+.project-essay .project-module p { font-size:clamp(17px,1.5vw,20px); line-height:1.8; max-width:76ch; }
+.whatever-exhibit { border-block:1px solid var(--color-separator); padding:36px 0; margin:36px 0 52px; }
+.whatever-exhibit > h2 { text-align:center; font:400 clamp(27px,3.4vw,40px)/1.3 var(--appearance-heading); margin:0 0 30px; }
+.whatever-relations { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.whatever-relations button { padding:12px 8px; min-height:48px; border:1px solid var(--color-border-control); background:none; font:18px/1.4 var(--appearance-nav); }
+.whatever-relations button:hover { background:var(--color-hover); }
+.whatever-relations button[aria-pressed="true"] { background:var(--color-text); color:var(--color-surface); }
+.whatever-unanswered { display:block; margin:14px auto 0; min-height:44px; border:0; background:none; padding:8px; font:15px/1.5 var(--appearance-nav); color:var(--color-muted); text-decoration:underline; text-underline-offset:4px; }
+.whatever-unanswered:hover { color:var(--color-focus); }
+.whatever-response { min-height:150px; text-align:center; padding:20px 0 32px; }
+.whatever-relation-label { font:400 23px/1.5 var(--appearance-heading); margin:0 0 10px; }
+.whatever-prompt { max-width:55ch; margin:0 auto; font:17px/1.7 var(--appearance-body); color:var(--color-muted); }
+.whatever-activities { padding:0; margin:12px 0 0; border:0; min-width:0; }
+.whatever-activities legend { font:400 clamp(20px,2.3vw,27px)/1.4 var(--appearance-heading); margin-bottom:20px; padding:0; }
+.whatever-activities > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 28px; }
+.whatever-activities label { display:flex; align-items:center; gap:12px; border-bottom:1px solid var(--color-separator); min-height:60px; padding:12px 0; cursor:pointer; font:16px/1.6 var(--appearance-body); }
+.whatever-activities input { width:18px; height:18px; margin:0; flex:none; accent-color:var(--color-focus); cursor:pointer; }
+.whatever-activities input:focus-visible { outline:2px solid var(--color-focus); outline-offset:4px; }
+.whatever-concept-label { font:14px/1.7 var(--appearance-meta); color:var(--color-muted); max-width:80ch; margin:28px 0 0; }
+.whatever-passage { border:0; padding:0; margin:34px 0; }
+.whatever-passage h3 { font:400 clamp(21px,2.3vw,27px)/1.4 var(--appearance-heading); margin:0 0 20px; }
+.project-essay .project-module .whatever-source { font:14px/1.7 var(--appearance-meta); color:var(--color-muted); max-width:80ch; margin:0 0 30px; }
+.whatever-source a { text-decoration:underline; text-underline-offset:4px; }
+.project-essay .whatever-closing { margin-block:60px; padding-top:32px; border-top:1px solid var(--color-separator); }
+.project-essay .whatever-closing p { font:400 clamp(20px,2.1vw,25px)/1.75 var(--appearance-body); margin:0; }
+.project-essay .project-connection-lists { grid-template-columns:2fr 1fr; }
+.whatever-cover { display:flex; flex-direction:column; justify-content:center; gap:24px; min-height:230px; padding:32px 12px; border-bottom:1px solid var(--color-separator); font:400 clamp(23px,2.5vw,34px)/1.5 var(--appearance-heading); }
+.whatever-cover span:last-child { color:var(--color-muted); opacity:.8; transition:opacity 200ms ease; }
+.whatever-cover:hover span:last-child,.whatever-cover:focus-visible span:last-child { opacity:1; }
+@media(max-width:680px) {
+  .whatever-exhibit { padding-block:28px; }
+  .whatever-relations { gap:8px; }
+  .whatever-relations button { font-size:16px; }
+  .whatever-activities > div { grid-template-columns:1fr; }
+  .project-essay .project-connection-lists { grid-template-columns:1fr; }
+  .whatever-response { min-height:185px; }
+}
+@media(prefers-reduced-motion:reduce) { .whatever-cover span:last-child { transition:none; } }

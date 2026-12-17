@@ -1,0 +1,158 @@
+/* Work-local exhibit and research diagrams. Uses existing font roles and tokens. */
+.reverse-exhibit { margin-block: clamp(32px, 5vw, 68px); padding-block: clamp(26px, 4vw, 48px); border-block: 1px solid var(--color-border-control); }
+.reverse-exhibit h2 { font-size: clamp(27px, 4vw, 48px); font-weight: 400; margin: 10px 0 24px; }
+.reverse-exhibit h3 { font-size: clamp(19px, 2vw, 25px); font-weight: 400; }
+.reverse-eyebrow, .reverse-source, .reverse-listening-note, .reverse-exhibit figcaption { font-family: var(--appearance-meta); color: var(--color-muted); font-size: 14px; line-height: 1.6; }
+.reverse-lead, .reverse-reading { max-width: 900px; }
+.reverse-exhibit p, .reverse-reading { line-height: 1.65; }
+.reverse-tabs { display: flex; flex-wrap: wrap; gap: 10px 30px; margin-top: 32px; border-bottom: 1px solid var(--color-separator); }
+.reverse-tabs button { font-family: var(--appearance-heading); padding: 10px 0 15px; background: none; border: 0; border-bottom: 2px solid transparent; font-size: 19px; text-align: left; }
+.reverse-tabs button[aria-selected="true"] { border-bottom-color: currentColor; }
+.reverse-tabs button[aria-selected="false"] { color: var(--color-muted); }
+.reverse-listening-note { margin-block: 16px 32px; }
+.reverse-task[hidden], .reverse-reveal[hidden] { display: none; }
+.reverse-task > p { max-width: 860px; }
+.reverse-exhibit button, .reverse-framework-tabs button { color: var(--color-text); font-family: var(--appearance-heading); cursor: pointer; }
+.reverse-transport button, .reverse-form-actions button, .reverse-try-again, .reverse-segment-replay, .reverse-event-select button, .reverse-framework-tabs button { border: 1px solid var(--color-border-control); background: transparent; padding: 10px 18px; min-height: 44px; font-size: 16px; }
+.reverse-exhibit button:hover:not(:disabled), .reverse-framework-tabs button:hover, .reverse-slots label:hover span { background: var(--color-hover); }
+.reverse-exhibit button:active:not(:disabled), .reverse-framework-tabs button:active { background: var(--color-active); }
+.reverse-exhibit button:disabled { cursor: default; opacity: .55; color: var(--color-disabled); }
+.reverse-exhibit :focus-visible, .reverse-framework-tabs :focus-visible, .reverse-table-scroll:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.reverse-player { margin-block: 30px; max-width: 1000px; }
+.reverse-transport { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.reverse-time { margin-left: auto; font-family: var(--appearance-meta); font-size: 14px; font-variant-numeric: tabular-nums; }
+.reverse-progress { display: block; width: 100%; min-height: 44px; margin: 10px 0 0; padding: 0; accent-color: var(--color-focus); cursor: pointer; }
+.reverse-player-error:empty { display: none; }
+.reverse-label-key { display: flex; flex-wrap: wrap; gap: 10px 24px; color: var(--color-muted); font-size: 15px; }
+.reverse-label-key b { color: var(--color-text); font-weight: 400; }
+.reverse-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; max-width: 1000px; margin-block: 22px; }
+.reverse-slots fieldset { min-width: 0; border: 0; padding: 0; margin: 0; display: flex; gap: 5px; }
+.reverse-slots legend { font-family: var(--appearance-meta); font-size: 14px; color: var(--color-muted); margin-bottom: 10px; }
+.reverse-slots label { position: relative; flex: 1; min-width: 0; }
+.reverse-slots input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.reverse-slots span { display: grid; place-items: center; min-height: 44px; border: 1px solid var(--color-separator); font-family: var(--appearance-heading); font-size: 18px; }
+.reverse-slots input:checked + span { background: var(--color-text); color: var(--color-surface); border-color: var(--color-text); }
+.reverse-slots input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.reverse-slots input:disabled { cursor: default; }
+.reverse-type-label { display: flex; gap: 20px; align-items: center; font-size: 15px; font-family: var(--appearance-meta); color: var(--color-muted); }
+.reverse-type-label input { min-width: 0; width: 180px; padding: 10px 12px; background: transparent; border: 1px solid var(--color-border-control); border-radius: 0; font-family: var(--appearance-heading); font-size: 20px; color: var(--color-text); }
+.reverse-type-label input::placeholder { color: var(--color-muted); opacity: .75; font-size: 14px; }
+.reverse-type-label input:disabled { opacity: .7; }
+.reverse-form-actions { display: flex; gap: 12px; margin-top: 24px; }
+.reverse-reveal { border-top: 1px solid var(--color-border-control); margin-top: 34px; padding-top: 24px; }
+.reverse-reveal h4 { font-family: var(--appearance-heading); font-size: 21px; font-weight: 400; margin: 32px 0 20px; }
+.reverse-answers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-block: 28px; }
+.reverse-answers > div { display: flex; flex-direction: column; gap: 10px; animation: reverse-answer-reveal 350ms both; animation-delay: calc(var(--reveal-order) * 220ms); }
+.reverse-answers span { font-family: var(--appearance-meta); color: var(--color-muted); font-size: 14px; }
+.reverse-answers b { font-family: var(--appearance-heading); font-size: clamp(27px, 4vw, 45px); font-weight: 400; }
+@keyframes reverse-answer-reveal { from { opacity: 0; } to { opacity: 1; } }
+.reverse-verdict { font-family: var(--appearance-heading); font-size: 20px; }
+.reverse-table-scroll { overflow-x: auto; max-width: 100%; }
+.reverse-table-scroll table { width: 100%; border-collapse: collapse; font-family: var(--appearance-meta); font-size: 15px; text-align: left; }
+.reverse-table-scroll th, .reverse-table-scroll td { border-bottom: 1px solid var(--color-separator); padding: 13px 16px 13px 0; font-weight: 400; vertical-align: middle; }
+.reverse-table-scroll thead { color: var(--color-muted); }
+.reverse-table-scroll caption { text-align: left; color: var(--color-muted); margin-bottom: 18px; font-size: 14px; }
+.reverse-table-scroll th:first-child { min-width: 100px; }
+.reverse-analysis-table th:first-child { min-width: 54px; }
+.reverse-analysis-table th:nth-child(2) { min-width: 230px; }
+.reverse-analysis-table button { border: 0; min-width: 44px; min-height: 44px; background: transparent; font: inherit; }
+.reverse-analysis-table button[aria-pressed="true"], .reverse-event-select button[aria-pressed="true"] { background: var(--color-hover); box-shadow: inset 0 -2px var(--color-focus); }
+.reverse-baseline-start th, .reverse-baseline-start td { border-top: 2px solid var(--color-border-control); }
+.reverse-spectrogram, .reverse-count-timeline { margin: 32px 0 20px; }
+.reverse-spectrogram svg, .reverse-count-timeline svg { display: block; width: 100%; overflow: visible; font-family: var(--appearance-meta); font-size: 14px; }
+.reverse-spectrogram svg text, .reverse-count-timeline svg text { fill: var(--color-muted); }
+.reverse-stimulus-region rect { fill: transparent; stroke: var(--color-border-control); stroke-width: 1; }
+.reverse-stimulus-region.is-selected rect { stroke: var(--color-focus); stroke-width: 2; }
+.reverse-stimulus-region.is-playing rect { fill: var(--color-focus); fill-opacity: .1; }
+.reverse-playhead { stroke: var(--color-text); stroke-width: 2; pointer-events: none; vector-effect: non-scaling-stroke; }
+.reverse-timeline-event rect { fill: var(--color-border-control); stroke: var(--color-muted); stroke-width: .5; }
+.reverse-timeline-event.is-playing rect { fill: var(--color-focus); }
+.reverse-gap-marker { stroke: var(--color-text); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.reverse-event-select { display: flex; flex-wrap: wrap; gap: 8px; }
+.reverse-event-select button { padding: 8px 12px; font-variant-numeric: tabular-nums; }
+.reverse-event-select button span { font-size: 14px; color: var(--color-muted); }
+.reverse-event-select .is-playing { border-color: var(--color-focus); }
+.reverse-segment-detail { border-block: 1px solid var(--color-separator); padding: 4px 0 28px; margin: 26px 0 20px; min-height: 230px; }
+.reverse-segment-detail p { max-width: 900px; }
+.reverse-framework-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 26px; }
+.reverse-framework-tabs [aria-pressed="true"] { background: var(--color-hover); }
+.reverse-framework-diagram { max-width: 1000px; color: var(--color-muted); }
+.reverse-framework-diagram svg { display: block; width: 100%; font-family: var(--appearance-meta); font-size: 20px; }
+.reverse-symbols { display: flex; flex-wrap: wrap; gap: 18px 40px; padding: 0; margin-block: 25px; font-size: 15px; }
+.reverse-symbols > div { display: flex; gap: 12px; align-items: baseline; }
+.reverse-symbols dd { margin: 0; color: var(--color-muted); }
+.reverse-symbols math { font-size: 20px; }
+.reverse-equation { max-width: 900px; padding-block: 24px; font-size: 25px; }
+.reverse-principles, .reverse-mechanisms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-block: 32px; }
+.reverse-principles small { color: var(--color-muted); font-family: var(--appearance-meta); font-size: 14px; }
+.reverse-principles h3, .reverse-mechanisms h3 { font-size: 22px; font-weight: 400; line-height: 1.4; }
+.reverse-principles p, .reverse-mechanisms p { font-size: 16px; line-height: 1.6; }
+.reverse-mechanisms { border-top: 1px solid var(--color-separator); padding-top: 24px; }
+.reverse-screening { display: flex; gap: 20px; align-items: center; justify-content: space-between; margin-block: 40px; }
+.reverse-screening > div { display: flex; flex-direction: column; gap: 12px; max-width: 200px; }
+.reverse-screening b { font-size: 48px; font-family: var(--appearance-heading); font-weight: 400; }
+.reverse-screening span { color: var(--color-muted); font-size: 15px; }
+.reverse-original-table { margin-block: 24px; }
+.reverse-original-table summary { cursor: pointer; font-size: 16px; }
+.reverse-original-table img { max-width: 100%; height: auto; margin-top: 20px; }
+.reverse-evaluation h3, .reverse-discussion h3 { margin-top: 40px; font-size: 25px; font-weight: 400; }
+.reverse-bar-key { display: flex; flex-wrap: wrap; gap: 16px 26px; font-size: 14px; font-family: var(--appearance-meta); color: var(--color-muted); margin-block: 24px; }
+.reverse-bar-key > span { display: inline-flex; align-items: center; gap: 8px; }
+.reverse-bar-key i { width: 18px; height: 10px; display: inline-block; }
+.reverse-har { background: var(--color-focus); }
+.reverse-mar { background: var(--color-border-control); }
+.reverse-bars { max-width: 1000px; padding-right: 45px; }
+.reverse-bar-pair { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 20px; margin-block: 24px; }
+.reverse-bar-pair h4 { font-size: 18px; font-weight: 400; margin: 0; align-self: center; }
+.reverse-bar-scale { background: repeating-linear-gradient(to right, var(--color-separator) 0 1px, transparent 1px 25%); border-right: 1px solid var(--color-separator); }
+.reverse-bar-scale > div { height: 22px; position: relative; margin: 5px 0; }
+.reverse-bar-scale span { display: block; height: 100%; }
+.reverse-bar-scale b { position: absolute; top: 1px; padding-left: 8px; font-size: 14px; font-weight: 400; font-family: var(--appearance-meta); }
+.reverse-bar-axis { display: flex; justify-content: space-between; margin-left: 210px; font-size: 13px; font-family: var(--appearance-meta); color: var(--color-muted); }
+.reverse-security { margin: 24px 0 40px; }
+.reverse-security img { display: block; width: 100%; height: auto; }
+.reverse-security figcaption { margin-top: 10px; color: var(--color-muted); font-family: var(--appearance-meta); font-size: 14px; }
+.reverse-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 24px; }
+.reverse-metrics dt { font-family: var(--appearance-heading); font-size: 20px; margin-bottom: 12px; }
+.reverse-metrics dd { margin: 0; font-size: 17px; line-height: 1.65; }
+.reverse-cover { display: block; position: relative; overflow: hidden; }
+.reverse-cover img { display: block; width: 100%; height: auto; }
+.reverse-paper-figure { margin: 32px 0; }
+.reverse-framework .reverse-paper-figure { max-width: 1000px; }
+.reverse-paper-figure img { display: block; width: 100%; height: auto; }
+.reverse-paper-figure figcaption { margin-top: 12px; color: var(--color-muted); font: 14px/1.6 var(--appearance-meta); }
+.reverse-cover span { position: absolute; bottom: 18px; left: 20px; font-family: var(--appearance-heading); font-size: 18px; color: var(--color-text); }
+@media (max-width: 800px) {
+  .reverse-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reverse-principles, .reverse-mechanisms { grid-template-columns: 1fr; gap: 14px; }
+  .reverse-principles h3, .reverse-mechanisms h3 { margin-block: 8px; }
+  .reverse-screening { flex-wrap: wrap; justify-content: flex-start; gap: 18px; }
+  .reverse-screening > div { width: 36%; }
+  .reverse-screening > span:nth-of-type(2) { display: none; }
+  .reverse-framework-diagram svg { min-width: 650px; }
+  .reverse-framework-diagram { overflow-x: auto; }
+  .reverse-metrics { grid-template-columns: 1fr; gap: 22px; }
+}
+@media (max-width: 480px) {
+  .reverse-exhibit { margin-top: 28px; }
+  .reverse-tabs { gap: 4px 16px; }
+  .reverse-tabs button { font-size: 16px; }
+  .reverse-tabs button span { display: block; margin-top: 6px; font-size: 14px; }
+  .reverse-transport { gap: 8px; }
+  .reverse-transport button { padding-inline: 12px; }
+  .reverse-time { width: 100%; margin: 8px 0 0; }
+  .reverse-slots { grid-template-columns: 1fr; max-width: 360px; gap: 20px 12px; }
+  .reverse-type-label { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .reverse-answers { grid-template-columns: 1fr; gap: 18px; }
+  .reverse-answers > div { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .reverse-answers span { max-width: 65%; }
+  .reverse-bar-pair { grid-template-columns: 1fr; gap: 6px; }
+  .reverse-bar-axis { margin-left: 0; }
+  .reverse-spectrogram, .reverse-count-timeline { overflow-x: auto; padding-bottom: 8px; }
+  .reverse-spectrogram svg, .reverse-count-timeline svg { min-width: 650px; }
+  .reverse-spectrogram figcaption, .reverse-count-timeline figcaption { position: sticky; left: 0; width: 100%; }
+  .reverse-source { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reverse-answers > div { animation: none; }
+}

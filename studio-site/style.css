@@ -113,6 +113,7 @@ article{border-top:1px solid var(--color-separator);padding-top:14px}
 .archive-title a:hover { text-decoration:underline; text-underline-offset:5px; }
 .archive-title p { margin:8px 0 0; color:var(--color-muted); }
 .archive-medium { margin:0; font:400 14px/1.6 var(--appearance-meta); color:var(--color-muted); }
+.archive-medium,.project-kicker,.project-heading dl,.project-publication-status { text-transform:lowercase; }
 .archive-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px 36px; align-items:start; }
 .archive-gallery .archive-entry { display:flex; flex-direction:column; gap:12px; }
 .archive-cover { display:block; }

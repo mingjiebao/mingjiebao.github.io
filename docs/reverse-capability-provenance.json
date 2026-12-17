@@ -1,0 +1,57 @@
+{
+  "paper": "D:\\2026\\2026_Fall\\MS Application\\MIT Media Lab MAS\\Mingjie_Bao_Reverse_Capability.pdf",
+  "paper_sha256": "e7494c1dea64d41c80f2b3e428465a4de7d9130c89d29b2b152fc185418369f9",
+  "artifact": "F:\\Projects\\Research\\Shepard-Tone-Audio-CAPTCHA\\artifacts",
+  "version": "schema_version 1; public reproducibility artifact; HIPI seed 314159 / YINGCHEN seed 161803",
+  "version_evidence": [
+    "Repository README and artifacts/01_generation/README.md describe the public artifact.",
+    "git log: bc501eef Remove retrospective artifact wording; e287c690 Prepare anonymized reproducibility artifact.",
+    "Task definitions, six HIPI classes, four YINGCHEN classes, four/ten stimuli, gaps and answer mappings match supplied paper Section 5.2 and Table 2.",
+    "The duplicate reverse-capability-artifact manifests match the selected public records.",
+    "Earlier pre_final/frozen attack datasets are not substituted for these public reproducible examples."
+  ],
+  "audio_processing": "None. WAV files copied byte-for-byte; SHA-256 verified. STFT is visualization only.",
+  "selection": {
+    "hipi": {
+      "source": "F:\\Projects\\Research\\Shepard-Tone-Audio-CAPTCHA\\artifacts\\03_evaluation_data\\hipi\\hipi_004.wav",
+      "manifest": "F:\\Projects\\Research\\Shepard-Tone-Audio-CAPTCHA\\artifacts\\03_evaluation_data\\hipi\\manifest.json",
+      "manifest_sha256": "109a17eb683d0b269110e9feee04215616458ee02853ac95a3d8932d7754800f",
+      "wav_sha256": "d1d70167ae1ff48f3a9abf2efb2b3c515ede87118c85c370a8df56eb3b5d2eef",
+      "challenge_id": "hipi_004",
+      "sample_rate": 48000,
+      "subtype": "PCM_24",
+      "human_reference_answer": "FLNR",
+      "physical_ground_truth_answer": "LRRL",
+      "answer_sources": [
+        "Original public manifest fields (not model responses).",
+        "artifacts/01_generation/challenge_generation/hipi.py",
+        "Supplied paper Table 2 and Section 5.2."
+      ]
+    },
+    "yingchen": {
+      "source": "F:\\Projects\\Research\\Shepard-Tone-Audio-CAPTCHA\\artifacts\\03_evaluation_data\\yingchen\\yingchen_005.wav",
+      "manifest": "F:\\Projects\\Research\\Shepard-Tone-Audio-CAPTCHA\\artifacts\\03_evaluation_data\\yingchen\\manifest.json",
+      "manifest_sha256": "529990fac69932ff959f7b5937b40446ed230cc9c26feb08004083462a7b0923",
+      "wav_sha256": "7f3c10cfc79058f07dd25b7362ce577487fc3ba06d2fe984cca59f2fd35ed6bf",
+      "challenge_id": "yingchen_005",
+      "sample_rate": 48000,
+      "subtype": "PCM_24",
+      "human_reference_answer": 5,
+      "physical_ground_truth_answer": 13,
+      "answer_sources": [
+        "Original public manifest fields (not model responses).",
+        "artifacts/01_generation/challenge_generation/yingchen.py",
+        "Supplied paper Table 2 and Section 5.2."
+      ]
+    }
+  },
+  "figures": {
+    "framework": "Original Figure 1 rendered from supplied PDF page 4; no redrawing.",
+    "screening": "Original Figure 2 rendered from supplied PDF page 5; also used as the Gallery cover. Table 1 / Section 5.1: 9 base designs → 13 classes → 11 stable → 9 retained.",
+    "acceptance": "PDF Abstract, Figure 3, Table 3 and Table 4: HAR 78/90/76; maximum observed MAR 19/17/3.",
+    "security": "Unmodified rendered crop of supplied PDF page 11 Figure 3; no values inferred from pixels.",
+    "usability": "Supplied PDF page 12 Table 4; composite satisfaction not measured.",
+    "spectrogram": "Selected original HIPI WAV; Hann STFT 4096 samples, hop 1024, logarithmic 40–20000 Hz; display −100 to −20 dBFS (STFT amplitude reference).",
+    "timeline": "Selected YINGCHEN original sample boundaries and gap samples; physical event counts and human-reference contributions from original manifest."
+  }
+}

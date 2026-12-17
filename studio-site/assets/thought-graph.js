@@ -15,9 +15,7 @@
   const nodes = thoughtGraphData.nodes.map(node => {
     const record = node.workId ? projects[node.workId] : null;
     if (node.workId && !record) throw new Error('Unknown thought work: ' + node.workId);
-    return { ...node, title: record?.title ?? node.title, record,
-      description: node.description ?? record?.shortDescription ?? record?.description,
-      media: node.media ?? record?.media,
+    return { ...ThoughtGraph.resolve(node),
       x: node.x ?? 750, y: node.y ?? 450, ax: node.x ?? 750, ay: node.y ?? 450, vx: 0, vy: 0 };
   });
   const byId = new Map(nodes.map(node => [node.id, node]));
@@ -28,8 +26,13 @@
   });
   const neighbors = id => new Set([id, ...edges.filter(edge => edge.source === id || edge.target === id)
     .map(edge => edge.source === id ? edge.target : edge.source)]);
-  const href = node => '#thoughts/node/' + encodeURIComponent(node.id);
-  let selected = null, local = false, view = 'graph', hovered = null;
+  const href = node => '#constellation/node/' + encodeURIComponent(node.id);
+  let selected = null, local = false, view = 'constellation', hovered = null;
+  let readerTransition = 0;
+  const stage = root.querySelector('.constellation-stage');
+  const searchResults = root.querySelector('.constellation-search-results');
+  const space = new ConstellationSpace(stage, { nodes, edges: thoughtGraphData.edges }, { enter: id => open(id, true) });
+  function viewHref() { return selected ? href(byId.get(selected)) + '?view=' + view : '#constellation' + (view === 'constellation' ? '' : '/' + view); }
   let scale = 1, tx = 0, ty = 0, fitted = false, frame = 0, ticks = 0;
   let gesture = null, suppressClickUntil = 0, lastFocus = null;
   const pointers = new Map();
@@ -39,12 +42,6 @@
     Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
     return node;
   }
-  const shapes = {
-    concept: () => element('circle', { r: 6 }), fragment: () => element('circle', { r: 6 }),
-    work: () => element('rect', { x: -6, y: -6, width: 12, height: 12 }),
-    writing: () => element('path', { d: 'M0 -8 8 0 0 8 -8 0Z' }),
-    reference: () => element('path', { d: 'M0 -8 7 5 -7 5Z' })
-  };
   edges.forEach(edge => {
     edge.element = element('line', { class: 'thought-edge' });
     if (edge.label) { const title = element('title'); title.textContent = edge.label; edge.element.append(title); }
@@ -55,7 +52,7 @@
       role: 'button', tabindex: 0, 'aria-label': node.title + ', ' + node.type, 'aria-expanded': 'false', 'aria-controls': 'thought-reader' });
     const hit = element('rect', { class: 'thought-hit', x: -Math.max(32, node.title.length * 4.8), y: -20,
       width: Math.max(64, node.title.length * 9.6), height: 54 });
-    const shape = (shapes[node.type] || shapes.fragment)(); shape.classList.add('thought-shape');
+    const shape = ThoughtGraph.shape(node.type); shape.classList.add('thought-shape');
     const label = element('text', { y: 26 });
     const words = node.title.split(' '), lines = [''];
     words.forEach(word => {
@@ -176,44 +173,79 @@
     }).filter(Boolean);
     if (related.length) html += '<h3>related works /</h3>' + list(related);
     const connected = nodes.filter(other => other.id !== node.id && neighbors(node.id).has(other.id));
-    if (connected.length) html += '<h3>connections /</h3>' + list(connected.map(other => link(other.title, href(other))));
+    if (connected.length) html += '<h3>connections /</h3>' + list(connected.map(other => link(other.title, href(other) + '?view=' + view)));
     html += '<p class="thought-kind">' + link('permalink', href(node)) + '</p>';
     panelBody.innerHTML = html;
   }
   function open(id, focus = false, push = true) {
     const node = byId.get(id); if (!node) return;
-    lastFocus = node.element; selected = id; pauseMedia(panel); renderPanel(node);
+    readerTransition++; panel.getAnimations().forEach(animation=>animation.cancel());
+    lastFocus = view === 'constellation' ? space.labels.get(id)?.button || stage : node.element;
+    selected = id; pauseMedia(panel); renderPanel(node);
     panel.hidden = false; root.classList.add('has-panel'); updateVisibility();
     panel.scrollTop = 0;
-    if (push && location.hash !== href(node)) history.pushState(null, '', href(node));
+    if (view === 'constellation') space.approach(id, true);
+    if (push && location.hash !== viewHref()) history.pushState(null, '', viewHref());
     if (focus) root.querySelector('.thought-close').focus({ preventScroll: true });
   }
   function close(push = true) {
-    pauseMedia(panel); panel.hidden = true; root.classList.remove('has-panel'); selected = null; local = false;
+    const version=++readerTransition;
+    pauseMedia(panel);panel.getAnimations().forEach(animation=>animation.cancel());
+    const hide=()=>{if(version===readerTransition){panel.hidden=true;root.classList.remove('has-panel');}};
+    if(view==='constellation'&&!reduced.matches&&!panel.hidden) {
+      panel.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:'translateX(24px)'}],{duration:240,easing:'cubic-bezier(.3,0,.6,1)',fill:'forwards'}).finished.then(hide).catch(()=>{});
+    }else hide();
+    selected = null; local = false;
+    space.leave();
     updateVisibility();
-    if (push) history.pushState(null, '', view === 'index' ? '#thoughts/index' : '#thoughts');
+    if (push) history.pushState(null, '', viewHref());
   }
   function setView(value) {
-    view = value; map.hidden = view !== 'graph'; index.hidden = view !== 'index';
+    view = value; root.dataset.thoughtView = view; map.hidden = view !== 'graph'; index.hidden = view !== 'index'; stage.hidden = view !== 'constellation';
+    space.setActive(view === 'constellation' && !root.hidden);
     root.querySelectorAll('[data-thought-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.thoughtView === view)));
-    root.querySelector('.thought-map-tools').hidden = view !== 'graph';
-    if (view === 'index') { stop(); renderIndex(); } else if (!fitted) fit();
+    root.querySelector('.thought-map-tools').hidden = view === 'index';
+    root.querySelector('.thought-legend').hidden = view !== 'graph';
+    root.querySelector('[data-thought-action="local"]').hidden = view !== 'graph';
+    root.querySelector('[data-thought-action="overview"]').hidden = view !== 'constellation';
+    searchResults.hidden = true;
+    if (view !== 'graph') stop();
+    if (view === 'index') renderIndex(); else if (view === 'graph' && !fitted) fit();
+    if (view === 'constellation' && selected) space.approach(selected, true);
   }
   function renderIndex() {
     const term = root.querySelector('#thought-search').value.trim().toLocaleLowerCase();
     const type = root.querySelector('#thought-type').value;
     const visible = nodes.filter(node => (!type || type === node.type) && (node.title + ' ' + (node.description || '')).toLocaleLowerCase().includes(term));
-    root.querySelector('.thought-index-list').innerHTML = visible.map(node => '<div class="thought-index-row"><a href="' + href(node) + '">' + escapeText(node.title) + '</a><span>' + escapeText(node.type) + '</span></div>').join('');
+    root.querySelector('.thought-index-list').innerHTML = visible.map(node => '<div class="thought-index-row"><a href="' + href(node) + '?view=index">' + escapeText(node.title) + '</a><span>' + escapeText(node.type) + '</span></div>').join('');
     root.querySelector('.thought-index-status').textContent = visible.length + ' nodes';
   }
-  root.querySelector('#thought-search').addEventListener('input', renderIndex);
+  root.querySelector('#thought-search').addEventListener('input', () => {
+    if (view === 'index') { renderIndex(); return; }
+    const term = root.querySelector('#thought-search').value.trim().toLocaleLowerCase();
+    const matches = term ? nodes.filter(node => (node.title + ' ' + (node.description || '')).toLocaleLowerCase().includes(term)).sort((a,b) => Number(b.title.toLocaleLowerCase() === term) - Number(a.title.toLocaleLowerCase() === term)).slice(0, 10) : [];
+    searchResults.replaceChildren();
+    matches.forEach(node => { const button = document.createElement('button'); button.type = 'button'; button.textContent = node.title; button.addEventListener('click', () => { open(node.id, true); searchResults.hidden = true; }); searchResults.append(button); });
+    if (term && !matches.length) searchResults.textContent = 'no matching thoughts';
+    searchResults.hidden = !term;
+  });
+  root.querySelector('#thought-search').addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown' && !searchResults.hidden) { event.preventDefault(); searchResults.querySelector('button')?.focus(); }
+    if (event.key === 'Escape') searchResults.hidden = true;
+  });
   root.querySelector('#thought-type').addEventListener('change', renderIndex);
   root.querySelectorAll('[data-thought-view]').forEach(button => button.addEventListener('click', () => {
-    setView(button.dataset.thoughtView); history.pushState(null, '', view === 'index' ? '#thoughts/index' : '#thoughts');
+    setView(button.dataset.thoughtView); history.pushState(null, '', viewHref());
   }));
   root.querySelector('.thought-close').addEventListener('click', () => { close(); lastFocus?.focus({ preventScroll: true }); });
   root.querySelectorAll('[data-thought-action]').forEach(button => button.addEventListener('click', () => {
     const action = button.dataset.thoughtAction;
+    if (view === 'constellation') {
+      if (action === 'overview') { close(false); space.overview(); history.pushState(null, '', '#constellation'); }
+      if (action === 'fit') space.fit();
+      if (action === 'in' || action === 'out') space.zoom(action === 'in' ? 1.25 : .8);
+      return;
+    }
     if (action === 'local') { local = !local; updateVisibility(); fit(); }
     if (action === 'fit') fit();
     if (action === 'in' || action === 'out') zoom(action === 'in' ? 1.2 : 1 / 1.2);
@@ -282,14 +314,14 @@
     if (['+', '=', '-'].includes(event.key)) { event.preventDefault(); zoom(event.key === '-' ? 1 / 1.2 : 1.2); }
   });
   function syncRoute() {
-    if (root.hidden) { stop(); pauseMedia(panel); return; }
-    const hash = location.hash;
+    if (root.hidden) { stop(); space.setActive(false); pauseMedia(panel); return; }
+    const [hash, query] = location.hash.replace(/^#thoughts(?=\/|$)/, '#constellation').split('?');
     const aliases = { '#vision': 'my-vision', '#article-my-vision': 'my-vision', '#article-he-she-they-ze': 'he-she-they-ze' };
-    const isIndex = hash === '#thoughts/index' || hash === '#thoughts/writings' || hash.startsWith('#writing');
-    if (isIndex) setView('index');
-    else if (!hash.startsWith('#thoughts/node/')) setView('graph');
+    const isIndex = hash === '#constellation/index' || hash === '#constellation/writings' || hash.startsWith('#writing');
+    const requestedView = new URLSearchParams(query || '').get('view');
+    setView(isIndex ? 'index' : hash === '#constellation/graph' ? 'graph' : ['graph','index','constellation'].includes(requestedView) ? requestedView : 'constellation');
     let id = aliases[hash];
-    if (hash.startsWith('#thoughts/node/')) { try { id = decodeURIComponent(hash.slice(15)); } catch {} }
+    if (hash.startsWith('#constellation/node/')) { try { id = decodeURIComponent(hash.slice('#constellation/node/'.length)); } catch {} }
     if (id && byId.has(id)) open(id, false, false); else close(false);
     if (!fitted && view === 'graph') fit();
   }
@@ -297,5 +329,6 @@
   reduced.addEventListener('change', () => { if (reduced.matches) stop(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
   document.addEventListener('studio-route', syncRoute);
+  window.constellationController = { space, open, close, setView, get view() { return view; }, get selected() { return selected; } };
   paint(); updateVisibility(); renderIndex(); syncRoute();
 })();
