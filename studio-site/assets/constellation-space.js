@@ -44,6 +44,8 @@ class ConstellationSpace {
     this.active = false; this.frame = 0; this.focused = null; this.hovered = null; this.reading = false;
     this.labels = new Map(); this.relations = new Map(); this.pointers = new Map();
     this.fieldPaths = new Map();
+    this.motion={elapsed:0,dt:16.67,pointer:{x:0,y:0,tx:0,ty:0,vx:0,vy:0,energy:0,targetEnergy:0}};
+    this.gravity=new Map();
     this.fieldFocus = { x:0, y:0, amount:0 };
     this.camera = { x: 0, y: 0, z: .5 }; this.target = { ...this.camera }; this.velocity = { x: 0, y: 0 };
     this.stats = { total: this.nodes.length, visible: 0, candidates: 0, paintMs: 0, frames: 0 };
@@ -82,7 +84,7 @@ class ConstellationSpace {
     this.active = active;
     if (active) { this.resize(); this.wake(); } else { this.stop(); clearTimeout(this.clickTimer); this.pointers.clear(); this.gesture = null; this.velocity = { x: 0, y: 0 }; }
   }
-  stop() { cancelAnimationFrame(this.frame); this.frame = 0; }
+  stop() { cancelAnimationFrame(this.frame); this.frame = 0; this.lastTick=0; }
   destroy() { this.active = false; this.stop(); clearTimeout(this.clickTimer); this.resizeObserver.disconnect(); this.fontObserver.disconnect(); this.abort.abort(); this.host.replaceChildren(); }
   wake() {
     if (!this.active || document.hidden || this.frame) return;
@@ -92,17 +94,23 @@ class ConstellationSpace {
   tick(time) {
     this.frame = 0; if (!this.active || document.hidden) return;
     const dt = Math.min(40, time - (this.lastTick || time - 16.67)); this.lastTick = time;
-    const easing = 1 - Math.exp(-dt / 115);
+    this.motion.dt=dt;this.motion.elapsed+=dt;
+    const easing = 1 - Math.exp(-dt / 240);
+    const pointer=this.motion.pointer,pe=1-Math.exp(-dt/140);
+    pointer.x+=(pointer.tx-pointer.x)*pe;pointer.y+=(pointer.ty-pointer.y)*pe;
+    pointer.energy+=(pointer.targetEnergy-pointer.energy)*pe;pointer.targetEnergy*=Math.exp(-dt/240);
+    pointer.vx*=Math.exp(-dt/220);pointer.vy*=Math.exp(-dt/220);
     let moving = false;
     if (!this.gesture && Math.hypot(this.velocity.x, this.velocity.y) > .15) {
-      this.target.x += this.velocity.x; this.target.y += this.velocity.y;
-      this.velocity.x *= .78; this.velocity.y *= .78; moving = true;
+      this.target.x += this.velocity.x*dt/16.67; this.target.y += this.velocity.y*dt/16.67;
+      const decay=Math.exp(-dt/160);this.velocity.x*=decay;this.velocity.y*=decay;moving=true;
     }
     for (const axis of ['x', 'y', 'z']) {
       const diff = this.target[axis] - this.camera[axis];
       if (Math.abs(diff) > (axis === 'z' ? .0002 : .15)) moving = true;
       this.camera[axis] = this.reduced.matches || this.gesture ? this.target[axis] : this.camera[axis] + diff * easing;
     }
+    if(this.zoomAnchor&&!this.gesture){const a=this.zoomAnchor;this.camera.x=a.x-a.wx*this.camera.z;this.camera.y=a.y-a.wy*this.camera.z;if(Math.abs(this.camera.z-this.target.z)<.0002)this.zoomAnchor=null;}
     const focus = this.byId.get(this.focused || this.hovered);
     const strength = this.reduced.matches ? 0 : this.focused ? 1 : this.hovered ? .22 : 0;
     if (focus) {
@@ -112,12 +120,14 @@ class ConstellationSpace {
     }
     if (Math.abs(this.fieldFocus.amount-strength)>.002) moving=true;
     this.fieldFocus.amount += (strength-this.fieldFocus.amount)*easing;
-    this.paint(time);
+    if(focus&&!this.gravity.has(focus.id))this.gravity.set(focus.id,{x:focus.wx,y:focus.wy,amount:0});
+    this.gravity.forEach((g,id)=>{const goal=id===focus?.id?strength:0;g.amount+=(goal-g.amount)*(1-Math.exp(-dt/(goal?240:850)));if(!goal&&g.amount<.001)this.gravity.delete(id);});
+    this.paint(this.motion.elapsed);
     const fading = [...this.relations.values()].some(edge => Math.abs(edge.opacity - edge.target) > .01) || [...this.labels.values()].some(label => Math.abs(label.opacity - label.target) > .015);
-    if (moving || fading || (!this.reduced.matches && time < this.aliveUntil)) this.frame = requestAnimationFrame(t => this.tick(t));
+    if (moving || fading || !this.reduced.matches) this.frame = requestAnimationFrame(t => this.tick(t));
   }
   move(camera, animate = true) {
-    this.velocity = { x: 0, y: 0 }; this.target = { ...camera };
+    this.zoomAnchor=null;this.velocity = { x: 0, y: 0 }; this.target = { ...camera };
     if (!animate || this.reduced.matches) this.camera = { ...camera };
     this.wake();
   }
@@ -135,7 +145,11 @@ class ConstellationSpace {
     this.move({ x: this.width / 2 - (minX + maxX) / 2 * z, y: this.height / 2 - (minY + maxY) / 2 * z, z });
   }
   zoom(factor, x = this.width / 2, y = this.height / 2) {
+    this.velocity={x:0,y:0};
+    if(!this.zoomAnchor)this.target={...this.camera};
     const c = this.target, z = Math.max(.045, Math.min(3.5, c.z * factor)), ratio = z / c.z;
+    const wx=(x-c.x)/c.z,wy=(y-c.y)/c.z;
+    this.zoomAnchor={x,y,wx,wy};
     this.target = { x: x - (x - c.x) * ratio, y: y - (y - c.y) * ratio, z };
     this.wake();
   }
@@ -201,9 +215,26 @@ class ConstellationSpace {
     this.fieldPaths.set(node.id,paths);return paths;
   }
   deform(point) {
-    const f=this.fieldFocus, dx=point.x-f.x,dy=point.y-f.y;
-    const pull=Math.exp(-(dx*dx+dy*dy)/(2*420*420))*f.amount;
-    return {x:point.x-dx*pull*.24+dy*pull*.09,y:point.y-dy*pull*.24-dx*pull*.09};
+    let x=point.x,y=point.y;
+    const time=this.reduced.matches?0:this.motion.elapsed/1000;
+    // Coherent, slow vector displacement of cached line samples; no random regeneration.
+    if(!this.reduced.matches){
+      const u=point.x*.0017,v=point.y*.0021,t=time/23;
+      x+=13*(Math.cos(v+t)*.7+Math.cos(u*.63-v*.8-t*.61)*.3);
+      y+=11*(Math.sin(u-t*.73)*.65+Math.sin(v*.71+u*.4+t*.39)*.35);
+    }
+    this.gravity.forEach(g=>{
+      const dx=point.x-g.x,dy=point.y-g.y,pull=Math.exp(-(dx*dx+dy*dy)/(2*420*420))*g.amount;
+      x+=-dx*pull*.24+dy*pull*.09;y+=-dy*pull*.24-dx*pull*.09;
+    });
+    const p=this.motion.pointer;
+    if(!this.reduced.matches){
+      const wx=(p.x-this.camera.x)/this.camera.z,wy=(p.y-this.camera.y)/this.camera.z;
+      const dx=point.x-wx,dy=point.y-wy,r=180/this.camera.z;
+      const influence=Math.exp(-(dx*dx+dy*dy)/(2*r*r))*p.energy;
+      x+=(p.vx*.7-dy*.025)*influence/this.camera.z;y+=(p.vy*.7+dx*.025)*influence/this.camera.z;
+    }
+    return {x,y};
   }
   typography(node,z,isFocus) {
     const approaching=this.smooth(.58,1.28,z);
@@ -237,13 +268,15 @@ class ConstellationSpace {
     ctx.setLineDash([]);
     const near = new Set([this.focused, this.hovered]);
     this.relations.forEach((edge, key) => {
-      edge.opacity += (edge.target - edge.opacity) * (this.reduced.matches ? 1 : .18);
+      edge.opacity += (edge.target - edge.opacity) * (this.reduced.matches ? 1 : 1-Math.exp(-this.motion.dt/320));
       if (!edge.target && edge.opacity < .008) { this.relations.delete(key); return; }
       near.add(edge.a.id); near.add(edge.b.id);
       const a = project(edge.a), b = project(edge.b);
       ctx.globalAlpha = edge.opacity * .45; ctx.lineWidth = .7;
       const bend = ((ConstellationSpace.hash(edge.key) % 100) - 50) * (1.4-nearScale*.5);
-      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.bezierCurveTo(a.x + (b.x - a.x) * .35, a.y + (b.y - a.y) * .35 + bend, a.x + (b.x - a.x) * .7, a.y + (b.y - a.y) * .7 + bend, b.x, b.y); ctx.stroke();
+      ctx.beginPath();ctx.moveTo(a.x,a.y);
+      const progress=this.reduced.matches?1:this.smooth(0,1,edge.opacity);
+      for(let i=1;i<=32;i++){const t=i/32*progress,u=1-t;ctx.lineTo(u*u*u*a.x+3*u*u*t*(a.x+(b.x-a.x)*.35)+3*u*t*t*(a.x+(b.x-a.x)*.7)+t*t*t*b.x,u*u*u*a.y+3*u*u*t*(a.y+(b.y-a.y)*.35+bend)+3*u*t*t*(a.y+(b.y-a.y)*.7+bend)+t*t*t*b.y);}ctx.stroke();
     });
     const boxes = new Map(), used = new Set();
     const sorted = candidates.map(node => ({ node, priority: (node.id === this.focused ? 10000 : node.id === this.hovered ? 9000 : 0) + (near.has(node.id) ? 1000 : 0) + (node.labelPriority ?? (node.type === 'concept' ? 100 : 0)) + (this.labels.has(node.id) ? 8 : 0) })).sort((a, b) => b.priority - a.priority || a.node.seed - b.node.seed);
@@ -255,9 +288,11 @@ class ConstellationSpace {
       if (isFocus) opacity = 1;
       if (this.focused && !near.has(node.id)) opacity *= .18;
       if (node.visualTreatment === 'quiet' && !near.has(node.id)) opacity *= .65;
-      if (opacity < .035) continue;
+      if (opacity < (this.labels.has(node.id)?.02:.045)) continue;
       const p = project(node), concept = node.type === 'concept';
-      const treatment=this.typography(node,c.z,isFocus),size=treatment.size;
+      const treatment=this.typography(node,c.z,isFocus);
+      const previousLabel=this.labels.get(node.id),blend=this.reduced.matches?1:1-Math.exp(-this.motion.dt/170);
+      const size=previousLabel?.size!=null?previousLabel.size+(treatment.size-previousLabel.size)*blend:treatment.size;
       if (!isFocus) opacity*=Math.max(.26,Math.min(.93,.32+treatment.depth*.35));
       const font = (concept ? headingFont : bodyFont), key = node.id + ':' + Math.round(size) + ':' + font;
       if (!this.measurements.has(key)) { ctx.font = size + 'px ' + font; this.measurements.set(key, ctx.measureText(node.title).width); }
@@ -274,10 +309,18 @@ class ConstellationSpace {
       used.add(node.id);
       let label = this.labels.get(node.id);
       if (!label) {
-        const button = document.createElement('button'); button.type = 'button'; button.className = 'constellation-label'; button.dataset.constellationNode = node.id; button.dataset.type = node.type; button.textContent = node.title; button.setAttribute('aria-label', node.title + ', ' + node.type);
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'constellation-label'; button.dataset.constellationNode = node.id; button.dataset.type = node.type; const text=document.createElement('span');text.textContent=node.title;button.append(text); button.setAttribute('aria-label', node.title + ', ' + node.type);
         this.layer.append(button); label = { button, opacity: this.reduced.matches ? opacity : 0, target: opacity }; this.labels.set(node.id, label);
       }
-      label.target = opacity;
+      label.size=size;label.target = opacity;
+      const phase=node.seed%6283/1000,t=this.motion.elapsed/1000;
+      const calm=isFocus||this.reading||this.hovered===node.id?0:1;
+      label.flow=label.flow??calm;label.flow+=(calm-label.flow)*(this.reduced.matches?1:1-Math.exp(-this.motion.dt/340));
+      const amplitude=this.reduced.matches?0:label.flow*(1-treatment.near*.8);
+      const text=label.button.querySelector('span');
+      text.style.transform='translate('+Math.sin(t/7+phase)*1.7*amplitude+'px,'+Math.cos(t/9+phase)*1.3*amplitude+'px) rotate('+Math.sin(t/13+phase)*.25*amplitude+'deg)';
+      opacity*=1-(.025+.025*Math.sin(t/11+phase))*amplitude;
+      label.target=opacity;
       label.button.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) translate(-50%,-50%) rotate('+treatment.angle+'deg)';
       label.button.style.fontSize = size + 'px'; label.button.style.maxWidth = Math.max(100,maxWidth) + 'px';
       label.button.style.filter='blur('+treatment.blur+'px)';
@@ -286,7 +329,7 @@ class ConstellationSpace {
     }
     this.labels.forEach((label, id) => {
       if (!used.has(id)) label.target = 0;
-      label.opacity += (label.target - label.opacity) * (this.reduced.matches ? 1 : .25);
+      label.opacity += (label.target - label.opacity) * (this.reduced.matches ? 1 : 1-Math.exp(-this.motion.dt/180));
       label.button.style.opacity = label.opacity;
       label.button.style.pointerEvents = label.target > .1 ? 'auto' : 'none'; label.button.tabIndex = label.target > .1 ? 0 : -1;
       label.button.setAttribute('aria-hidden', String(label.target <= .1));
@@ -318,13 +361,17 @@ class ConstellationSpace {
     });
     on(this.host, 'pointerdown', event => {
       if (event.button || event.target.closest('.constellation-enter')) return;
-      this.velocity = { x: 0, y: 0 }; this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      this.zoomAnchor=null;this.target={...this.camera};this.velocity = { x: 0, y: 0 }; this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       // Capture on the original target, preserving native click/double-click semantics for text.
       event.target.setPointerCapture(event.pointerId);
       this.gesture = { x: event.clientX, y: event.clientY, tx: this.target.x, ty: this.target.y, lastX: event.clientX, lastY: event.clientY, moved: false };
       if (this.pointers.size === 2) { const [a,b] = [...this.pointers.values()]; this.gesture = { pinch: true, distance: Math.hypot(a.x-b.x,a.y-b.y), cx: (a.x+b.x)/2, cy:(a.y+b.y)/2, moved: true }; }
     });
     on(this.host, 'pointermove', event => {
+      const box=this.host.getBoundingClientRect(),p=this.motion.pointer,now=performance.now(),elapsed=Math.max(8,now-(p.last||now-16));
+      const x=event.clientX-box.left,y=event.clientY-box.top;
+      p.vx=Math.max(-24,Math.min(24,(x-p.tx)*16.67/elapsed));p.vy=Math.max(-24,Math.min(24,(y-p.ty)*16.67/elapsed));
+      p.targetEnergy=Math.min(1,Math.hypot(p.vx,p.vy)/18);p.tx=x;p.ty=y;p.last=now;this.wake();
       if (!this.pointers.has(event.pointerId) || !this.gesture) return;
       this.pointers.set(event.pointerId, { x:event.clientX, y:event.clientY });
       const g = this.gesture;
@@ -335,12 +382,13 @@ class ConstellationSpace {
       } else if (!g.pinch) {
         const dx=event.clientX-g.x,dy=event.clientY-g.y;
         if (Math.hypot(dx,dy)>5) g.moved=true;
-        if (g.moved) { this.target.x=g.tx+dx;this.target.y=g.ty+dy;this.velocity={x:Math.max(-12,Math.min(12,(event.clientX-g.lastX)*.25)),y:Math.max(-12,Math.min(12,(event.clientY-g.lastY)*.25))}; }
+        if (g.moved) { this.zoomAnchor=null; this.target.x=g.tx+dx;this.target.y=g.ty+dy;this.velocity={x:Math.max(-12,Math.min(12,(event.clientX-g.lastX)*16.67/elapsed*.5)),y:Math.max(-12,Math.min(12,(event.clientY-g.lastY)*16.67/elapsed*.5))}; }
         g.lastX=event.clientX;g.lastY=event.clientY;
       }
       this.camera={...this.target};this.wake();
     });
     const end = event => { if(this.gesture?.moved)this.suppressUntil=performance.now()+200;this.pointers.delete(event.pointerId);this.gesture=null;if(this.reduced.matches)this.velocity={x:0,y:0};this.wake(); };
+    on(this.host,'pointerleave',()=>{this.motion.pointer.targetEnergy=0;});
     on(this.host,'pointerup',end);on(this.host,'pointercancel',end);
     on(document,'visibilitychange',()=>{if(document.hidden)this.stop();else this.wake();});
     on(this.reduced,'change',()=>{this.velocity={x:0,y:0};this.wake();});

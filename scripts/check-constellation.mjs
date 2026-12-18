@@ -116,7 +116,8 @@ try {
   assert.equal(await animated.evaluate(()=>JSON.stringify(constellationController.space.nodes.map(n=>[n.id,n.wx,n.wy]))),fixed,'Gravity must only deform decorative lines');
   await animated.locator('.constellation-enter').click();await animated.locator('.thought-close').click();
   await animated.waitForFunction(()=>document.querySelector('.thought-panel').hidden);
-  await animated.waitForTimeout(3100);assert.equal(await animated.evaluate(()=>constellationController.space.frame),0);
+  await animated.waitForTimeout(1100);assert.ok(await animated.evaluate(()=>constellationController.space.frame)>0,'Flow remains alive while visible');
+  await animated.goto(url+'#about');await animated.waitForFunction(()=>!constellationController.space.active);assert.equal(await animated.evaluate(()=>constellationController.space.frame),0);
   await animated.close();
   const performance=await page.evaluate(async()=>{
     const current=window.constellationController.space, currentTimes=[];
